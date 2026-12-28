@@ -713,8 +713,42 @@
       letter-spacing: 0.6px;
       color: #fef08a;
       box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      pointer-events: auto;
+      cursor: pointer;
     }
     #weapon-ammo { color: #e2e8f0; font-family: monospace; font-size: 11px; }
+
+    /* Center Aim Crosshair — shown when holding Pistol or Assault Rifle */
+    #gun-crosshair {
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 26px;
+      height: 26px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 20;
+    }
+    #gun-crosshair::before, #gun-crosshair::after {
+      content: '';
+      position: absolute;
+      background: rgba(253, 224, 71, 0.92);
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+    }
+    #gun-crosshair::before { left: 12px; top: 0; width: 2px; height: 26px; }
+    #gun-crosshair::after { top: 12px; left: 0; height: 2px; width: 26px; }
+    .crosshair-dot {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 1.5px solid #fef08a;
+      z-index: 2;
+    }
 
     /* Mobile-only mockup chrome elements (hidden on desktop PC) */
     .mob-only { display: none; }
@@ -941,6 +975,8 @@
       align-items: center;
       gap: 6px;
       max-width: 44vw;
+      pointer-events: auto;
+      cursor: pointer;
     }
     body.is-mobile #mission-prompt {
       bottom: calc(10px + env(safe-area-inset-bottom, 0px));
@@ -1031,8 +1067,16 @@
     body.is-mobile #mob-btn-tilt    { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(46px + env(safe-area-inset-bottom, 0px)); }
     body.is-mobile #mob-btn-cam     { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
     body.is-mobile #mob-btn-punch   { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-jump    { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; background: rgba(14, 116, 144, 0.84); border-color: #67e8f9; }
-    body.is-mobile #mob-btn-gun     { right: calc(76px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(120, 53, 15, 0.84); border-color: #facc15; }
+    body.is-mobile #mob-btn-jump    { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; background: rgba(14, 116, 144, 0.86); border-color: #67e8f9; }
+    body.is-mobile #mob-btn-gun     { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(120, 53, 15, 0.88); border-color: #facc15; }
+    body.is-mobile #mob-btn-shove   { display: none; right: calc(74px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(154, 52, 18, 0.88); border-color: #fdba74; }
+    body.is-mobile #mob-btn-reload  { display: none; right: calc(74px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(30, 58, 138, 0.88); border-color: #93c5fd; }
+    body.is-mobile #mob-btn-sprint  { display: none; left: calc(20px + env(safe-area-inset-left, 0px)); bottom: calc(136px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 34px; border-radius: 999px; background: rgba(15, 23, 38, 0.82); border-color: rgba(255,255,255,0.34); }
+    body.is-mobile #mob-btn-punch.is-gun { background: rgba(185, 28, 28, 0.88); border-color: #fca5a5; }
+    body.is-mobile.is-on-foot #mob-btn-punch   { right: calc(76px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; }
+    body.is-mobile.is-on-foot #mob-btn-cam     { right: calc(140px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    body.is-mobile.is-on-foot #mob-btn-lights  { right: calc(140px + env(safe-area-inset-right, 0px)); bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+    body.is-mobile.is-on-foot #mob-btn-mission { right: calc(132px + env(safe-area-inset-right, 0px)); bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
     body.is-mobile #mob-btn-time,
     body.is-mobile #mob-btn-enter   { display: none; }
 
@@ -1052,6 +1096,15 @@
       body.is-mobile #mob-btn-tilt    { right: 170px; bottom: 42px; }
       body.is-mobile #mob-btn-cam     { right: 126px; bottom: 4px; }
       body.is-mobile #mob-btn-punch   { right: 170px; bottom: 4px; }
+      body.is-mobile #mob-btn-sprint  { left: 20px;   bottom: 114px; width: 46px; height: 30px; }
+      body.is-mobile.is-on-foot #mob-btn-jump    { right: 10px;  bottom: 12px; width: 50px; height: 50px; }
+      body.is-mobile.is-on-foot #mob-btn-punch   { right: 68px;  bottom: 12px; width: 50px; height: 50px; }
+      body.is-mobile.is-on-foot #mob-btn-gun     { right: 14px;  bottom: 68px; width: 42px; height: 42px; }
+      body.is-mobile.is-on-foot #mob-btn-shove,
+      body.is-mobile.is-on-foot #mob-btn-reload  { right: 64px;  bottom: 68px; width: 42px; height: 42px; }
+      body.is-mobile.is-on-foot #mob-btn-cam     { right: 126px; bottom: 12px; }
+      body.is-mobile.is-on-foot #mob-btn-lights  { right: 126px; bottom: 58px; }
+      body.is-mobile.is-on-foot #mob-btn-mission { right: 120px; bottom: 104px; }
       body.is-mobile #mob-btn-gas { width: 52px; height: 48px; }
       body.is-mobile #mob-btn-brake { width: 44px; height: 68px; }
     }
@@ -1061,12 +1114,13 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-6zLBDwxb.js"></script>
+  <script type="module" crossorigin src="./assets/index-C2jVkUNR.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-CZDguzDQ.js">
 </head>
 <body>
   <div id="game-container">
     <canvas id="game-canvas"></canvas>
+    <div id="gun-crosshair" aria-hidden="true"><span class="crosshair-dot"></span></div>
     <div id="speech-layer"></div>
     <div id="wasted-overlay" aria-live="assertive">
       <div class="wasted-title">WASTED</div>
@@ -1081,7 +1135,7 @@
           <button class="hud-pill-btn" id="btn-controls" type="button">[H] Controls</button>
           <button class="hud-pill-btn" id="btn-manual" type="button">? Manual</button>
           <button class="hud-pill-btn" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
-          <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: Smooth</button>
+          <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: High</button>
           <button class="hud-pill-btn" id="btn-time" type="button">[T] Time</button>
           <button class="hud-pill-btn" id="btn-mute" type="button">🔊 Sound</button>
         </div>
@@ -1092,14 +1146,16 @@
         <div id="player-state-badge">ON FOOT</div>
       </div>
 
-      <!-- Mobile Settings Drawer (holds Manual/Fullscreen/GFX/Time/Mute/Story) -->
+      <!-- Mobile Settings Drawer (holds Manual/Controls/Fullscreen/GFX/Time/Mute/Story/Free Roam) -->
       <div id="mob-settings-drawer">
         <button class="hud-pill-btn" id="mob-set-manual" type="button">? How to Play</button>
+        <button class="hud-pill-btn" id="mob-set-controls" type="button">📋 Controls</button>
         <button class="hud-pill-btn" id="mob-set-fs" type="button">⛶ Fullscreen</button>
-        <button class="hud-pill-btn" id="mob-set-gfx" type="button">GFX: Toggle</button>
+        <button class="hud-pill-btn" id="mob-set-gfx" type="button">GFX: High</button>
         <button class="hud-pill-btn" id="mob-set-time" type="button">[T] Time</button>
-        <button class="hud-pill-btn" id="mob-set-mute" type="button">🔊 Mute</button>
+        <button class="hud-pill-btn" id="mob-set-mute" type="button">🔊 Sound</button>
         <button class="hud-pill-btn" id="mob-set-story" type="button">▶ Story Part 1</button>
+        <button class="hud-pill-btn" id="mob-set-skip" type="button">⏭ Free Roam</button>
       </div>
       <button id="mob-btn-exit-pill" type="button">↪ EXIT VEHICLE</button>
 
@@ -1231,6 +1287,9 @@
         <button class="mob-btn mob-arc-btn" id="mob-btn-tilt" type="button"><span class="arc-ico">📱</span><span class="arc-lbl">TILT: OFF</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-radio" type="button"><span class="arc-ico">📻</span><span>FM</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-punch" type="button"><span class="arc-ico">👊</span><span class="arc-lbl">HIT</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-shove" type="button"><span class="arc-ico">🖐</span><span>SHOVE</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-reload" type="button"><span class="arc-ico">↻</span><span>RELOAD</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-sprint" type="button"><span class="arc-lbl">RUN</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-jump" type="button"><span class="arc-ico">⬆</span><span>JUMP</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-gun" type="button"><span class="arc-ico">🔫</span><span>GUN</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-cam" type="button"><span class="arc-ico">🔄</span><span>360°</span></button>
@@ -1264,7 +1323,7 @@
         <div class="manual-panel" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc">
           <ul>
             <li><strong>WASD / Arrow Keys:</strong> Walk on foot or drive vehicles.</li>
-            <li><strong>Mouse Drag:</strong> Orbit camera cleanly (no pointer-lock popup).</li>
+            <li><strong>Mouse Move / Drag:</strong> Aim freely when holding a gun (crosshair shown); drag to orbit camera anytime (no pointer-lock popup).</li>
             <li><strong>E:</strong> Enter or exit vehicles (Right-Hand Drive Indian layout).</li>
             <li><strong>P / K:</strong> Start Story Part 1 (3 beats: Station, Haru Da, Ambush) or jump to Free Roam.</li>
             <li><strong>M:</strong> Start / stop Toto &amp; Taxi fare missions (follow the golden arrow!).</li>
@@ -1277,12 +1336,13 @@
         </div>
         <div class="manual-panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" style="display:none;">
           <ul>
-            <li><strong>Left Joystick:</strong> Move character or steer &amp; accelerate vehicles.</li>
-            <li><strong>TILT: OFF / ON:</strong> Switch driving steering to your phone's motion sensor (with <strong>GAS / BRAKE</strong> pedals + <strong>CAL</strong> recenter). Best on the HTTPS GitHub Pages link.</li>
-            <li><strong>Swipe Right Side:</strong> Orbit camera smoothly.</li>
+            <li><strong>Left Joystick + RUN:</strong> Move character or steer &amp; accelerate vehicles; tap <strong>RUN</strong> to toggle sprint on foot.</li>
+            <li><strong>TILT: OFF / ON:</strong> Switch driving steering to your phone's motion sensor (with <strong>ACCEL / BRAKE</strong> pedals + <strong>CAL</strong> recenter). Best on the HTTPS GitHub Pages link.</li>
+            <li><strong>Swipe Right Side:</strong> Orbit camera &amp; aim gun direction smoothly.</li>
             <li><strong>ENTER / EXIT:</strong> Get in or out of nearby Toto, Taxi, Bike, or Bugatti.</li>
-            <li><strong>FARE / FM / LIGHT / TIME:</strong> Start fare missions, switch radio, toggle lights, or shift day/night.</li>
-            <li><strong>HIT / HORN / DRIFT:</strong> Melee punch, honk, or handbrake drift.</li>
+            <li><strong>JUMP / GUN / FIRE / SHOVE / RELOAD:</strong> Jump on foot, cycle Fists / Pistol / Rifle (or tap weapon pill), fire/punch (hold for Rifle), heavy shove, and reload.</li>
+            <li><strong>FARE / FM / LIGHT / HORN / DRIFT:</strong> Start fare missions, switch radio (or tap banner), toggle lights, honk, or handbrake drift.</li>
+            <li><strong>⚙ Settings Drawer:</strong> Fullscreen, High/Smooth GFX (High by default), Time of Day, Sound Mute, Controls, Manual, Story Part 1, and Free Roam skip.</li>
             <li><strong>R / UPRIGHT:</strong> Appears while driving to quickly upright a tipped Bengal Electric Toto.</li>
           </ul>
         </div>
