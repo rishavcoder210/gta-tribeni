@@ -1,0 +1,527 @@
+{
+  "type": "FeatureCollection",
+  "generator": "GTA-Tribeni-GeoJSON-Exporter",
+  "center": [88.4010, 22.9890],
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "natural": "water",
+        "water": "river",
+        "name": "Hooghly River"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4075, 22.9980],
+            [88.4095, 22.9950],
+            [88.4090, 22.9910],
+            [88.4082, 22.9875],
+            [88.4078, 22.9840],
+            [88.4085, 22.9800],
+            [88.4110, 22.9770],
+            [88.4200, 22.9770],
+            [88.4200, 22.9980],
+            [88.4075, 22.9980]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "natural": "water",
+        "water": "river",
+        "name": "Saraswati River Confluence"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4020, 22.9860],
+            [88.4035, 22.9865],
+            [88.4055, 22.9870],
+            [88.4080, 22.9872],
+            [88.4078, 22.9860],
+            [88.4050, 22.9855],
+            [88.4030, 22.9850],
+            [88.4020, 22.9860]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "primary",
+        "name": "STKK Road (State Highway 6)",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 10
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3970, 22.9780],
+          [88.3975, 22.9820],
+          [88.3982, 22.9860],
+          [88.3988, 22.9890],
+          [88.3992, 22.9925],
+          [88.3995, 22.9960],
+          [88.3998, 22.9990]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "secondary",
+        "name": "Station Road",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3945, 22.9860],
+          [88.3960, 22.9860],
+          [88.3982, 22.9860]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "tertiary",
+        "name": "Tribeni Ghat Road",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3988, 22.9890],
+          [88.4015, 22.9888],
+          [88.4042, 22.9882],
+          [88.4058, 22.9880]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "residential",
+        "name": "Masterpara Road",
+        "lanes": 1,
+        "surface": "paved",
+        "width": 6
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3992, 22.9925],
+          [88.4020, 22.9928],
+          [88.4045, 22.9922],
+          [88.4055, 22.9905]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "residential",
+        "name": "Shibpur Road",
+        "lanes": 1,
+        "surface": "paved",
+        "width": 6
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3975, 22.9820],
+          [88.4005, 22.9825],
+          [88.4035, 22.9830],
+          [88.4050, 22.9855]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "trunk",
+        "bridge": "yes",
+        "name": "Ishwar Gupta Setu Approach",
+        "lanes": 4,
+        "surface": "asphalt",
+        "width": 14
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3970, 22.9780],
+          [88.4010, 22.9785],
+          [88.4060, 22.9790],
+          [88.4110, 22.9795],
+          [88.4180, 22.9800]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "secondary",
+        "name": "Hooghly Strand Riverfront Road",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4060, 22.9790],
+          [88.4055, 22.9825],
+          [88.4052, 22.9855],
+          [88.4058, 22.9880],
+          [88.4056, 22.9905],
+          [88.4054, 22.9935],
+          [88.4058, 22.9960]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "tertiary",
+        "name": "Dargah Link Road",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4042, 22.9882],
+          [88.4044, 22.9904],
+          [88.4045, 22.9922],
+          [88.4044, 22.9945]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "secondary",
+        "name": "Station Bypass Road",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3955, 22.9860],
+          [88.3958, 22.9895],
+          [88.3964, 22.9930],
+          [88.3976, 22.9958],
+          [88.3995, 22.9960]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "tertiary",
+        "name": "Bazaar High School Road",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.4015, 22.9888],
+          [88.4002, 22.9865],
+          [88.4000, 22.9842],
+          [88.4002, 22.9825],
+          [88.4010, 22.9785]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "secondary",
+        "name": "Tribeni College Avenue",
+        "lanes": 2,
+        "surface": "asphalt",
+        "width": 10
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3976, 22.9958],
+          [88.3995, 22.9960],
+          [88.4025, 22.9960],
+          [88.4058, 22.9960]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "railway": "rail",
+        "name": "Eastern Railway (Howrah-Katwa line)",
+        "tracks": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.3940, 22.9780],
+          [88.3942, 22.9820],
+          [88.3945, 22.9860],
+          [88.3948, 22.9900],
+          [88.3950, 22.9950],
+          [88.3952, 22.9990]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "train_station",
+        "name": "Tribeni Railway Station",
+        "amenity": "public_transport",
+        "height": 9,
+        "color": "#d97736"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.3938, 22.9855],
+            [88.3948, 22.9855],
+            [88.3948, 22.9868],
+            [88.3938, 22.9868],
+            [88.3938, 22.9855]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "bus_station",
+        "name": "Tribeni Bus Stand",
+        "amenity": "bus_station",
+        "height": 7,
+        "color": "#3b82f6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.398346, 22.988757],
+            [88.398580, 22.988757],
+            [88.398580, 22.988883],
+            [88.398346, 22.988883],
+            [88.398346, 22.988757]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "mosque",
+        "historic": "monument",
+        "name": "Zafar Khan Ghazi Mosque & Dargah",
+        "height": 14,
+        "color": "#15803d"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4030, 22.9912],
+            [88.4042, 22.9912],
+            [88.4042, 22.9922],
+            [88.4030, 22.9922],
+            [88.4030, 22.9912]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "temple",
+        "leisure": "ghat",
+        "name": "Tribeni Ghat & Shiva Temple",
+        "height": 11,
+        "color": "#ea580c"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4062, 22.9875],
+            [88.4072, 22.9875],
+            [88.4072, 22.9885],
+            [88.4062, 22.9885],
+            [88.4062, 22.9875]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "commercial",
+        "name": "Tribeni Bazaar Market Complex",
+        "height": 8,
+        "color": "#ca8a04"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.3990, 22.9880],
+            [88.4002, 22.9880],
+            [88.4002, 22.9887],
+            [88.3990, 22.9887],
+            [88.3990, 22.9880]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "residential",
+        "name": "Masterpara Residences A",
+        "height": 10,
+        "color": "#0284c7"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4010, 22.9915],
+            [88.4022, 22.9915],
+            [88.4022, 22.9924],
+            [88.4010, 22.9924],
+            [88.4010, 22.9915]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "residential",
+        "name": "Masterpara Residences B",
+        "height": 7,
+        "color": "#e11d48"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4026, 22.9930],
+            [88.4038, 22.9930],
+            [88.4038, 22.9938],
+            [88.4026, 22.9938],
+            [88.4026, 22.9930]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "school",
+        "name": "Tribeni High School",
+        "height": 8,
+        "color": "#4f46e5"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4005, 22.9850],
+            [88.4020, 22.9850],
+            [88.4020, 22.9858],
+            [88.4005, 22.9858],
+            [88.4005, 22.9850]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "residential",
+        "name": "Shibpur Mohalla Quarters",
+        "height": 6,
+        "color": "#16a34a"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.3985, 22.9830],
+            [88.3998, 22.9830],
+            [88.3998, 22.9840],
+            [88.3985, 22.9840],
+            [88.3985, 22.9830]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "commercial",
+        "name": "Station Road Sweet Shop & Tea Stall",
+        "height": 5,
+        "color": "#d97706"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.3962, 22.9862],
+            [88.3972, 22.9862],
+            [88.3972, 22.9867],
+            [88.3962, 22.9867],
+            [88.3962, 22.9862]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building": "residential",
+        "name": "Ghat Road Colonial Villa",
+        "height": 9,
+        "color": "#854d0e"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.4035, 22.9873],
+            [88.4046, 22.9873],
+            [88.4046, 22.9880],
+            [88.4035, 22.9880],
+            [88.4035, 22.9873]
+          ]
+        ]
+      }
+    }
+  ]
+}
