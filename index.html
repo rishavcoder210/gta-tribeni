@@ -146,6 +146,97 @@
       display: none;
       align-items: center;
       gap: 6px;
+    }
+    /* Navigation (GPS) Turn Strip & Destination Picker */
+    #gps-turn-strip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(8, 22, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    #gps-turn-strip button {
+      background: rgba(239,68,68,0.22);
+      border: 1px solid rgba(248,113,113,0.6);
+      color: #fecaca;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      cursor: pointer;
+    }
+    #gps-panel {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 65;
+      width: min(350px, 90vw);
+      max-height: 78vh;
+      overflow-y: auto;
+      background: rgba(10, 18, 34, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #f8fafc;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.68);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .gps-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .gps-hdr strong { color: #38bdf8; font-size: 14px; letter-spacing: 0.8px; }
+    .gps-list { display: flex; flex-direction: column; gap: 6px; }
+    .gps-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(30,41,59,0.75);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .gps-item:hover, .gps-item.active {
+      background: rgba(14,116,144,0.52);
+      border-color: #38bdf8;
+    }
+    .gps-item small { color: #93c5fd; font-weight: 800; }
+    .gps-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .gps-actions button {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+      background: rgba(51,65,85,0.9);
+      color: #f8fafc;
+    }
+    #gps-clear-btn { background: rgba(185,28,28,0.68); border-color: rgba(248,113,113,0.6); }
+    #minimap-canvas { cursor: pointer; }
       background: rgba(10, 16, 28, 0.82);
       border: 1px solid rgba(250, 204, 21, 0.45);
       padding: 3px 10px;
@@ -1236,7 +1327,7 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DxELsdpV.js"></script>
+  <script type="module" crossorigin src="./assets/index-D0J1BNVZ.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-DhteQKMM.js">
 </head>
 <body>
@@ -1263,6 +1354,7 @@
       <div id="hud-top-left">
         <div class="hud-btn-row">
           <button class="hud-pill-btn" id="btn-controls" type="button">[H] Controls</button>
+          <button class="hud-pill-btn" id="btn-gps" type="button">🧭 [N] GPS</button>
           <button class="hud-pill-btn" id="btn-manual" type="button">? Manual</button>
           <button class="hud-pill-btn" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
           <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: High</button>
@@ -1300,6 +1392,12 @@
         <div id="waypoint-compass">
           <span id="waypoint-arrow">▲</span>
           <span id="waypoint-dist">0m</span>
+        </div>
+        <div id="gps-turn-strip">
+          <span id="gps-turn-icon">↑</span>
+          <span id="gps-turn-text">STRAIGHT</span>
+          <span id="gps-turn-meta">0m</span>
+          <button id="gps-strip-clear" type="button" aria-label="Clear GPS">✕</button>
         </div>
         <div id="mission-toast"></div>
         <div id="banner-announcement">
@@ -1378,6 +1476,7 @@
       <div class="controls-title"><span>CONTROLS</span><span>[H] HIDE</span></div>
       <div class="controls-row"><span>Move / Drive</span><span class="controls-key">W A S D / Arrows</span></div>
       <div class="controls-row"><span>Camera Orbit / Gun Aim</span><span class="controls-key">Mouse Drag / Aim</span></div>
+      <div id="controls-row-gps" class="controls-row"><span>GPS Navigation</span><span class="controls-key">N / Tap Map</span></div>
       <div class="controls-row"><span>Enter / Exit (RHD)</span><span class="controls-key">E</span></div>
       <div class="controls-row"><span>Fare Mission (Toto/Taxi)</span><span class="controls-key">M</span></div>
       <div class="controls-row"><span>Sprint / Jump / Drift</span><span class="controls-key">Shift / Space</span></div>
@@ -1418,6 +1517,7 @@
         <button class="mob-btn mob-arc-btn" id="mob-btn-mission" type="button"><span class="arc-ico">🚕</span><span>FARE</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-shove" type="button"><span class="arc-ico">🖐</span><span>SHOVE</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-cam" type="button"><span class="arc-ico">🔄</span><span>360°</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-gps" type="button"><span class="arc-ico">🧭</span><span>GPS</span></button>
       </div>
       <div class="mob-btn-grid">
         <button class="mob-btn" id="mob-btn-reset" type="button" style="display: none;">R / UPRIGHT</button>
@@ -1429,6 +1529,19 @@
         <button class="mob-btn mob-arc-btn" id="mob-btn-gun" type="button"><span class="arc-ico">🔫</span><span>GUN</span></button>
         <button class="mob-btn" id="mob-btn-time" type="button">TIME</button>
         <button class="mob-btn" id="mob-btn-enter" type="button">E</button>
+      </div>
+    </div>
+
+    <!-- Navigation (GPS) Destination Picker -->
+    <div id="gps-panel" role="dialog" aria-label="GPS Navigation">
+      <div class="gps-hdr">
+        <strong>🧭 TRIBENI GPS</strong>
+        <button id="gps-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div class="gps-list" id="gps-list"></div>
+      <div class="gps-actions">
+        <button id="gps-clear-btn" type="button">Clear Route</button>
+        <button id="gps-done-btn" type="button">Done</button>
       </div>
     </div>
 
