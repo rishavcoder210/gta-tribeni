@@ -1083,19 +1083,19 @@
       cursor: pointer;
     }
 
-    /* Bottom-Right Metallic Realistic Pedals */
+    /* Bottom-Right Minimal Realistic Pedals — BRAKE left, ACCEL far-right thumb edge */
     body.is-mobile #mob-pedals {
       left: auto;
-      right: calc(10px + env(safe-area-inset-right, 0px));
-      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       align-items: flex-end;
-      gap: 4px;
+      gap: 6px;
     }
     body.is-mobile .mob-tilt-row { align-self: flex-end; }
-    body.is-mobile .mob-pedal-row { align-items: flex-end; gap: 8px; }
+    body.is-mobile .mob-pedal-row { align-items: flex-end; gap: 10px; }
     body.is-mobile .mob-pedal {
       border: 2px solid #cbd5e1;
-      border-radius: 10px;
+      border-radius: 12px;
       color: #0f172a;
       font-size: 9px;
       font-weight: 900;
@@ -1104,20 +1104,68 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 5px;
-    }
-    body.is-mobile #mob-btn-gas {
-      width: 58px;
-      height: 54px;
-      background: repeating-linear-gradient(0deg, #94a3b8 0px, #94a3b8 5px, #e2e8f0 5px, #cbd5e1 10px);
+      padding-bottom: 6px;
     }
     body.is-mobile #mob-btn-brake {
-      width: 48px;
-      height: 78px;
-      background: repeating-linear-gradient(0deg, #64748b 0px, #64748b 6px, #e2e8f0 6px, #cbd5e1 12px);
+      width: 60px;
+      height: 74px;
+      background: repeating-linear-gradient(0deg, #7f1d1d 0px, #7f1d1d 5px, #ef4444 5px, #fca5a5 10px);
+      color: #fef2f2;
+      border-color: #fca5a5;
+    }
+    body.is-mobile #mob-btn-gas {
+      width: 68px;
+      height: 92px;
+      background: repeating-linear-gradient(0deg, #14532d 0px, #14532d 6px, #22c55e 6px, #86efac 12px);
+      color: #f0fdf4;
+      border-color: #86efac;
     }
 
-    /* Bottom-Right Curved Semi-Circular Arc of Frosted Icon Buttons */
+    /* Quick Extras Drawer (toggled via top-left ⋯ pill — keeps bottom-right spotless!) */
+    #mob-extras-drawer {
+      display: none;
+      position: absolute;
+      top: calc(48px + env(safe-area-inset-top, 0px));
+      left: calc(140px + env(safe-area-inset-left, 0px));
+      z-index: 38;
+      background: rgba(12, 20, 34, 0.92);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 8px;
+      gap: 8px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      max-width: min(320px, 60vw);
+      pointer-events: auto;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    }
+    #mob-extras-drawer.open { display: flex; }
+    #mob-extras-drawer .mob-arc-btn {
+      position: static;
+      width: 48px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(255,255,255,0.26);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-size: 7.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    #mob-extras-drawer .mob-arc-btn .arc-ico { font-size: 14px; line-height: 1; }
+    #mob-extras-drawer .mob-arc-btn.active {
+      background: rgba(34, 197, 94, 0.88);
+      border-color: #86efac;
+      color: #052e16;
+    }
+
+    /* Bottom-Right Minimal Primary Action Buttons */
     body.is-mobile .mob-btn-grid {
       display: block;
       position: absolute;
@@ -1129,47 +1177,41 @@
     body.is-mobile .mob-arc-btn {
       position: absolute;
       pointer-events: auto;
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: rgba(15, 23, 38, 0.72);
+      background: rgba(15, 23, 38, 0.78);
       backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255,255,255,0.34);
+      border: 1.5px solid rgba(255,255,255,0.38);
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 1px;
-      font-size: 7px;
+      font-size: 8px;
       font-weight: 900;
       letter-spacing: 0.3px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.45);
     }
-    body.is-mobile .mob-arc-btn .arc-ico { font-size: 14px; line-height: 1; }
+    body.is-mobile .mob-arc-btn .arc-ico { font-size: 16px; line-height: 1; }
     body.is-mobile .mob-arc-btn.active {
       background: rgba(34, 197, 94, 0.88); border-color: #86efac; color: #052e16;
     }
-    body.is-mobile #mob-btn-drift   { right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(114px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-lights  { right: calc(60px + env(safe-area-inset-right, 0px)); bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-horn    { right: calc(110px + env(safe-area-inset-right, 0px)); bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-mission { right: calc(154px + env(safe-area-inset-right, 0px)); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-radio   { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-tilt    { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-cam     { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-punch   { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-jump    { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; background: rgba(14, 116, 144, 0.86); border-color: #67e8f9; }
-    body.is-mobile #mob-btn-gun     { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(120, 53, 15, 0.88); border-color: #facc15; }
-    body.is-mobile #mob-btn-shove   { display: none; right: calc(74px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(154, 52, 18, 0.88); border-color: #fdba74; }
-    body.is-mobile #mob-btn-reload  { display: none; right: calc(74px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(30, 58, 138, 0.88); border-color: #93c5fd; }
-    body.is-mobile #mob-btn-sprint  { display: none; left: calc(20px + env(safe-area-inset-left, 0px)); bottom: calc(136px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 34px; border-radius: 999px; background: rgba(15, 23, 38, 0.82); border-color: rgba(255,255,255,0.34); }
-    body.is-mobile #mob-btn-punch.is-gun { background: rgba(185, 28, 28, 0.88); border-color: #fca5a5; }
-    body.is-mobile.is-on-foot #mob-btn-punch   { right: calc(76px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; }
-    body.is-mobile.is-on-foot #mob-btn-cam     { right: calc(140px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile.is-on-foot #mob-btn-lights  { right: calc(140px + env(safe-area-inset-right, 0px)); bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile.is-on-foot #mob-btn-mission { right: calc(132px + env(safe-area-inset-right, 0px)); bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+    /* DRIVING: only DRIFT above Brake pedal! */
+    body.is-mobile #mob-btn-drift   { right: calc(92px + env(safe-area-inset-right, 0px)); bottom: calc(98px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; background: rgba(180, 83, 9, 0.86); border-color: #fdba74; }
+    /* ON FOOT: clean 3-button thumb arc (HIT/FIRE, JUMP, GUN) + contextual RELOAD */
+    body.is-mobile #mob-btn-punch   { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 66px; height: 66px; background: rgba(217, 119, 6, 0.88); border-color: #fde047; }
+    body.is-mobile #mob-btn-punch.is-gun { background: rgba(185, 28, 28, 0.90); border-color: #fca5a5; }
+    body.is-mobile #mob-btn-jump    { right: calc(96px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; background: rgba(14, 116, 144, 0.86); border-color: #67e8f9; }
+    body.is-mobile #mob-btn-gun     { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(120, 53, 15, 0.88); border-color: #facc15; }
+    body.is-mobile #mob-btn-reload  { display: none; right: calc(98px + env(safe-area-inset-right, 0px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; background: rgba(30, 58, 138, 0.88); border-color: #93c5fd; }
+    body.is-mobile #mob-btn-sprint  { display: none; left: calc(20px + env(safe-area-inset-left, 0px)); bottom: calc(136px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 34px; border-radius: 999px; background: rgba(15, 23, 38, 0.82); border-color: rgba(255,255,255,0.34); }
+    /* Secondary buttons live neatly inside #mob-extras-drawer */
     body.is-mobile #mob-btn-time,
     body.is-mobile #mob-btn-enter   { display: none; }
+    body.is-mobile.is-driving #mob-btn-punch { display: none; }
+    body.is-mobile #mob-swipe-hint { right: 20px; bottom: 162px; }
 
     @media (max-height: 460px) {
       body.is-mobile #minimap-wrapper { width: 108px; padding: 4px; }
@@ -1178,26 +1220,15 @@
       body.is-mobile #mob-btn-reset { top: calc(174px + env(safe-area-inset-top, 0px)); }
       body.is-mobile #mob-joystick { width: 96px; height: 96px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
       body.is-mobile #mob-joystick-knob { width: 40px; height: 40px; }
-      body.is-mobile .mob-arc-btn { width: 40px; height: 40px; font-size: 6.5px; }
-      body.is-mobile #mob-btn-drift   { right: 8px;   bottom: 102px; }
-      body.is-mobile #mob-btn-lights  { right: 54px;  bottom: 112px; }
-      body.is-mobile #mob-btn-horn    { right: 100px; bottom: 100px; }
-      body.is-mobile #mob-btn-mission { right: 142px; bottom: 82px; }
-      body.is-mobile #mob-btn-radio   { right: 126px; bottom: 52px; }
-      body.is-mobile #mob-btn-tilt    { right: 170px; bottom: 52px; }
-      body.is-mobile #mob-btn-cam     { right: 126px; bottom: 6px; }
-      body.is-mobile #mob-btn-punch   { right: 170px; bottom: 6px; }
-      body.is-mobile #mob-btn-sprint  { left: 20px;   bottom: 114px; width: 46px; height: 30px; }
-      body.is-mobile.is-on-foot #mob-btn-jump    { right: 10px;  bottom: 12px; width: 50px; height: 50px; }
-      body.is-mobile.is-on-foot #mob-btn-punch   { right: 68px;  bottom: 12px; width: 50px; height: 50px; }
-      body.is-mobile.is-on-foot #mob-btn-gun     { right: 14px;  bottom: 68px; width: 42px; height: 42px; }
-      body.is-mobile.is-on-foot #mob-btn-shove,
-      body.is-mobile.is-on-foot #mob-btn-reload  { right: 64px;  bottom: 68px; width: 42px; height: 42px; }
-      body.is-mobile.is-on-foot #mob-btn-cam     { right: 126px; bottom: 12px; }
-      body.is-mobile.is-on-foot #mob-btn-lights  { right: 126px; bottom: 58px; }
-      body.is-mobile.is-on-foot #mob-btn-mission { right: 120px; bottom: 104px; }
-      body.is-mobile #mob-btn-gas { width: 52px; height: 48px; }
-      body.is-mobile #mob-btn-brake { width: 44px; height: 68px; }
+      body.is-mobile #mob-btn-sprint  { left: 20px; bottom: 114px; width: 48px; height: 30px; }
+      body.is-mobile #mob-btn-brake   { width: 54px; height: 64px; }
+      body.is-mobile #mob-btn-gas     { width: 62px; height: 80px; }
+      body.is-mobile #mob-btn-drift   { right: calc(84px + env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
+      body.is-mobile #mob-btn-punch   { right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; }
+      body.is-mobile #mob-btn-jump    { right: calc(84px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
+      body.is-mobile #mob-btn-gun     { right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; }
+      body.is-mobile #mob-btn-reload  { right: calc(86px + env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; }
+      body.is-mobile #mob-swipe-hint  { right: 16px; bottom: 140px; }
     }
     @media (max-width: 720px) {
       .hud-location-title { font-size: 12px; }
@@ -1205,7 +1236,7 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-D9hJylV5.js"></script>
+  <script type="module" crossorigin src="./assets/index-86Zqd5MC.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-DtohTllQ.js">
 </head>
 <body>
@@ -1241,6 +1272,7 @@
         <div id="mob-top-left-icons">
           <button class="mob-circle-top" id="mob-btn-pause" type="button" aria-label="Pause">⏸</button>
           <button class="mob-circle-top" id="mob-btn-settings" type="button" aria-label="Settings">⚙</button>
+          <button class="mob-circle-top" id="mob-btn-extras" type="button" aria-label="More Controls">⋯</button>
         </div>
         <div id="player-state-badge">ON FOOT</div>
       </div>
@@ -1373,25 +1405,28 @@
           <button class="mob-btn" id="mob-btn-cal" type="button" style="height:22px;padding:0 7px;font-size:8px;">CAL</button>
         </div>
         <div class="mob-pedal-row">
-          <button class="mob-pedal" id="mob-btn-gas" type="button">ACCEL</button>
           <button class="mob-pedal" id="mob-btn-brake" type="button">BRAKE / REV</button>
+          <button class="mob-pedal" id="mob-btn-gas" type="button">ACCEL</button>
         </div>
+      </div>
+      <!-- Collapsible Quick Extras Drawer (opened via top-left ⋯ button) -->
+      <div id="mob-extras-drawer">
+        <button class="mob-btn mob-arc-btn" id="mob-btn-horn" type="button"><span class="arc-ico">📯</span><span>HORN</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-lights" type="button"><span class="arc-ico">💡</span><span>LIGHT</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-radio" type="button"><span class="arc-ico">📻</span><span>FM</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-tilt" type="button"><span class="arc-ico">📱</span><span class="arc-lbl">TILT: OFF</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-mission" type="button"><span class="arc-ico">🚕</span><span>FARE</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-shove" type="button"><span class="arc-ico">🖐</span><span>SHOVE</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-cam" type="button"><span class="arc-ico">🔄</span><span>360°</span></button>
       </div>
       <div class="mob-btn-grid">
         <button class="mob-btn" id="mob-btn-reset" type="button" style="display: none;">R / UPRIGHT</button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-mission" type="button"><span class="arc-ico">👥</span><span>FARE</span></button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-horn" type="button"><span class="arc-ico">📯</span><span>HORN</span></button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-lights" type="button"><span class="arc-ico">💡</span><span>LIGHT</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-drift" type="button"><span class="arc-ico">💨</span><span>DRIFT</span></button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-tilt" type="button"><span class="arc-ico">📱</span><span class="arc-lbl">TILT: OFF</span></button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-radio" type="button"><span class="arc-ico">📻</span><span>FM</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-punch" type="button"><span class="arc-ico">👊</span><span class="arc-lbl">HIT</span></button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-shove" type="button"><span class="arc-ico">🖐</span><span>SHOVE</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-reload" type="button"><span class="arc-ico">↻</span><span>RELOAD</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-sprint" type="button"><span class="arc-lbl">RUN</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-jump" type="button"><span class="arc-ico">⬆</span><span>JUMP</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-gun" type="button"><span class="arc-ico">🔫</span><span>GUN</span></button>
-        <button class="mob-btn mob-arc-btn" id="mob-btn-cam" type="button"><span class="arc-ico">🔄</span><span>360°</span></button>
         <button class="mob-btn" id="mob-btn-time" type="button">TIME</button>
         <button class="mob-btn" id="mob-btn-enter" type="button">E</button>
       </div>
@@ -1435,14 +1470,12 @@
         </div>
         <div class="manual-panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" style="display:none;">
           <ul>
-            <li><strong>Left Joystick + RUN:</strong> Move character or steer &amp; accelerate vehicles; tap <strong>RUN</strong> to toggle sprint on foot.</li>
-            <li><strong>TILT: OFF / ON:</strong> Switch driving steering to your phone's motion sensor (with <strong>ACCEL / BRAKE</strong> pedals + <strong>CAL</strong> recenter). Best on the HTTPS GitHub Pages link.</li>
-            <li><strong>Swipe Right Side:</strong> Orbit camera &amp; aim gun direction smoothly.</li>
-            <li><strong>ENTER / EXIT:</strong> Get in or out of nearby Toto, Taxi, Bike, or Bugatti.</li>
-            <li><strong>JUMP / GUN / FIRE / SHOVE / RELOAD:</strong> Jump on foot, cycle Fists / Pistol / Rifle (or tap weapon pill), fire/punch (hold for Rifle), heavy shove, and reload.</li>
-            <li><strong>FARE / FM / LIGHT / HORN / DRIFT:</strong> Start fare missions, switch radio (or tap banner), toggle lights, honk, or handbrake drift.</li>
-            <li><strong>⚙ Settings Drawer:</strong> Fullscreen, High/Smooth GFX (High by default), Time of Day, Sound Mute, Controls, Manual, Story Part 1, and Free Roam skip.</li>
-            <li><strong>R / UPRIGHT:</strong> Appears while driving to quickly upright a tipped Bengal Electric Toto.</li>
+            <li><strong>Driving (Minimal Layout):</strong> Left <strong>Joystick</strong> steers (or switch to <strong>Tilt</strong> inside <strong>⋯</strong>). Right side has <strong>BRAKE / REV</strong> (left), <strong>ACCEL</strong> (right), and <strong>DRIFT</strong> above Brake.</li>
+            <li><strong>On Foot:</strong> Left <strong>Joystick + RUN</strong> toggle. Right side has <strong>HIT / FIRE</strong>, <strong>JUMP</strong>, <strong>GUN</strong> (Fists / Pistol / Rifle), and <strong>RELOAD</strong> (shown only when holding a gun).</li>
+            <li><strong>ENTER / EXIT:</strong> Appears below the minimap when near a vehicle or while driving. <strong>R / UPRIGHT</strong> appears only if a Toto tips over.</li>
+            <li><strong>Swipe Right Side:</strong> Orbit camera &amp; aim your gun smoothly.</li>
+            <li><strong>⋯ Quick Bar (top-left):</strong> Clean pull-out menu for <strong>Horn</strong>, <strong>Lights</strong>, <strong>Radio FM</strong>, <strong>Tilt Steer</strong>, <strong>Fare Mission</strong>, <strong>Shove</strong>, and <strong>360° Camera</strong>.</li>
+            <li><strong>⚙ Settings &amp; ⏸ Pause:</strong> Fullscreen, High/Smooth GFX, Time of Day, Mute, Story Part 1, Free Roam, and Manual.</li>
           </ul>
         </div>
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;line-height:1.45;color:#cbd5e1;">
