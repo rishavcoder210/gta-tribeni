@@ -237,6 +237,84 @@
     }
     #gps-clear-btn { background: rgba(185,28,28,0.68); border-color: rgba(248,113,113,0.6); }
     #minimap-canvas { cursor: pointer; }
+    /* Online Multiplayer (WebRTC P2P) Panel */
+    #multi-panel {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 66;
+      width: min(370px, 92vw);
+      max-height: 84vh;
+      overflow-y: auto;
+      background: rgba(10, 18, 34, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.62);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #f8fafc;
+      box-shadow: 0 20px 52px rgba(0,0,0,0.72);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .mp-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .mp-input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15,23,42,0.92);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mp-btn {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(30,41,59,0.92);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mp-btn.primary { background: rgba(16,185,129,0.85); color: #022c22; border-color: #6ee7b7; }
+    .mp-btn.danger { background: rgba(185,28,28,0.72); border-color: #fca5a5; }
+    #mp-status { font-size: 11px; color: #6ee7b7; font-weight: 800; margin-bottom: 8px; }
+    #mp-code-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(16,185,129,0.16);
+      border: 1px solid rgba(52,211,153,0.55);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fde047;
+    }
+    #mp-players { font-size: 11px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 3px; }
+    #mp-chat-log {
+      max-height: 92px;
+      overflow-y: auto;
+      background: rgba(15,23,42,0.68);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mp-quick { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+    .mp-quick button {
+      font-size: 10px; padding: 3px 7px; border-radius: 999px;
+      background: rgba(51,65,85,0.85); border: 1px solid rgba(255,255,255,0.18);
+      color: #e2e8f0; cursor: pointer; font-weight: 700;
+    }
       background: rgba(10, 16, 28, 0.82);
       border: 1px solid rgba(250, 204, 21, 0.45);
       padding: 3px 10px;
@@ -1327,8 +1405,8 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-D0J1BNVZ.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-DhteQKMM.js">
+  <script type="module" crossorigin src="./assets/index-CeN_54y1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-ClxwCdUj.js">
 </head>
 <body>
   <div id="game-container">
@@ -1355,6 +1433,7 @@
         <div class="hud-btn-row">
           <button class="hud-pill-btn" id="btn-controls" type="button">[H] Controls</button>
           <button class="hud-pill-btn" id="btn-gps" type="button">🧭 [N] GPS</button>
+          <button class="hud-pill-btn" id="btn-multi" type="button">👥 [O] Online</button>
           <button class="hud-pill-btn" id="btn-manual" type="button">? Manual</button>
           <button class="hud-pill-btn" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
           <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: High</button>
@@ -1477,6 +1556,7 @@
       <div class="controls-row"><span>Move / Drive</span><span class="controls-key">W A S D / Arrows</span></div>
       <div class="controls-row"><span>Camera Orbit / Gun Aim</span><span class="controls-key">Mouse Drag / Aim</span></div>
       <div id="controls-row-gps" class="controls-row"><span>GPS Navigation</span><span class="controls-key">N / Tap Map</span></div>
+      <div id="controls-row-multi" class="controls-row"><span>Online Multiplayer</span><span class="controls-key">O</span></div>
       <div class="controls-row"><span>Enter / Exit (RHD)</span><span class="controls-key">E</span></div>
       <div class="controls-row"><span>Fare Mission (Toto/Taxi)</span><span class="controls-key">M</span></div>
       <div class="controls-row"><span>Sprint / Jump / Drift</span><span class="controls-key">Shift / Space</span></div>
@@ -1518,6 +1598,7 @@
         <button class="mob-btn mob-arc-btn" id="mob-btn-shove" type="button"><span class="arc-ico">🖐</span><span>SHOVE</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-cam" type="button"><span class="arc-ico">🔄</span><span>360°</span></button>
         <button class="mob-btn mob-arc-btn" id="mob-btn-gps" type="button"><span class="arc-ico">🧭</span><span>GPS</span></button>
+        <button class="mob-btn mob-arc-btn" id="mob-btn-multi" type="button"><span class="arc-ico">👥</span><span>ONLINE</span></button>
       </div>
       <div class="mob-btn-grid">
         <button class="mob-btn" id="mob-btn-reset" type="button" style="display: none;">R / UPRIGHT</button>
@@ -1542,6 +1623,40 @@
       <div class="gps-actions">
         <button id="gps-clear-btn" type="button">Clear Route</button>
         <button id="gps-done-btn" type="button">Done</button>
+      </div>
+    </div>
+
+    <!-- Online Multiplayer Panel (WebRTC P2P Rooms) -->
+    <div id="multi-panel" role="dialog" aria-label="Online Multiplayer">
+      <div class="gps-hdr">
+        <strong style="color:#34d399;">👥 TRIBENI ONLINE</strong>
+        <button id="mp-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="mp-status">Offline — Play solo or create/join a room (up to 8 players)</div>
+      <div class="mp-row">
+        <input class="mp-input" id="mp-name-input" type="text" maxlength="14" placeholder="Your name (e.g. Rishav)" value="Player" />
+      </div>
+      <div class="mp-row">
+        <button class="mp-btn primary" id="mp-host-btn" type="button" style="flex:1;">Create Room</button>
+        <input class="mp-input" id="mp-code-input" type="text" maxlength="6" placeholder="CODE" style="max-width:96px;text-transform:uppercase;text-align:center;" />
+        <button class="mp-btn" id="mp-join-btn" type="button">Join</button>
+      </div>
+      <div id="mp-code-box">
+        <span id="mp-code-text">ROOM: ----</span>
+        <button class="mp-btn" id="mp-copy-btn" type="button" style="padding:4px 8px;">Copy Link</button>
+      </div>
+      <div id="mp-players"></div>
+      <div id="mp-chat-log"></div>
+      <div class="mp-quick">
+        <button type="button" data-qchat="Ei! Station e eso!">Station e eso!</button>
+        <button type="button" data-qchat="Race to Tribeni Ghat?">Race to Ghat?</button>
+        <button type="button" data-qchat="Board the local train!">Board train!</button>
+        <button type="button" data-qchat="Meet at Bus Stand!">Bus Stand!</button>
+      </div>
+      <div class="mp-row" style="margin-bottom:0;">
+        <input class="mp-input" id="mp-chat-input" type="text" maxlength="100" placeholder="Chat message..." />
+        <button class="mp-btn" id="mp-chat-send" type="button">Send</button>
+        <button class="mp-btn danger" id="mp-leave-btn" type="button">Leave</button>
       </div>
     </div>
 
