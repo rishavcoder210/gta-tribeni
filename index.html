@@ -676,6 +676,15 @@
       inset: 0;
       z-index: 14;
       pointer-events: none;
+      touch-action: none;
+    }
+    #mobile-controls button,
+    #mob-joystick,
+    #mob-look-area,
+    #mob-pedals button {
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
     }
     #mob-look-area {
       position: absolute;
@@ -1056,10 +1065,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      max-width: 44vw;
       pointer-events: auto;
       cursor: pointer;
     }
+    body.is-mobile #radio-banner { max-width: 38vw; }
     body.is-mobile #mission-prompt {
       bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       background: rgba(15, 23, 38, 0.82);
@@ -1145,10 +1154,10 @@
     body.is-mobile #mob-btn-lights  { right: calc(60px + env(safe-area-inset-right, 0px)); bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
     body.is-mobile #mob-btn-horn    { right: calc(110px + env(safe-area-inset-right, 0px)); bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
     body.is-mobile #mob-btn-mission { right: calc(154px + env(safe-area-inset-right, 0px)); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-radio   { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(46px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-tilt    { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(46px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-cam     { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
-    body.is-mobile #mob-btn-punch   { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+    body.is-mobile #mob-btn-radio   { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+    body.is-mobile #mob-btn-tilt    { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+    body.is-mobile #mob-btn-cam     { right: calc(134px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+    body.is-mobile #mob-btn-punch   { right: calc(184px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
     body.is-mobile #mob-btn-jump    { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; background: rgba(14, 116, 144, 0.86); border-color: #67e8f9; }
     body.is-mobile #mob-btn-gun     { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(120, 53, 15, 0.88); border-color: #facc15; }
     body.is-mobile #mob-btn-shove   { display: none; right: calc(74px + env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(154, 52, 18, 0.88); border-color: #fdba74; }
@@ -1174,10 +1183,10 @@
       body.is-mobile #mob-btn-lights  { right: 54px;  bottom: 112px; }
       body.is-mobile #mob-btn-horn    { right: 100px; bottom: 100px; }
       body.is-mobile #mob-btn-mission { right: 142px; bottom: 82px; }
-      body.is-mobile #mob-btn-radio   { right: 126px; bottom: 42px; }
-      body.is-mobile #mob-btn-tilt    { right: 170px; bottom: 42px; }
-      body.is-mobile #mob-btn-cam     { right: 126px; bottom: 4px; }
-      body.is-mobile #mob-btn-punch   { right: 170px; bottom: 4px; }
+      body.is-mobile #mob-btn-radio   { right: 126px; bottom: 52px; }
+      body.is-mobile #mob-btn-tilt    { right: 170px; bottom: 52px; }
+      body.is-mobile #mob-btn-cam     { right: 126px; bottom: 6px; }
+      body.is-mobile #mob-btn-punch   { right: 170px; bottom: 6px; }
       body.is-mobile #mob-btn-sprint  { left: 20px;   bottom: 114px; width: 46px; height: 30px; }
       body.is-mobile.is-on-foot #mob-btn-jump    { right: 10px;  bottom: 12px; width: 50px; height: 50px; }
       body.is-mobile.is-on-foot #mob-btn-punch   { right: 68px;  bottom: 12px; width: 50px; height: 50px; }
@@ -1196,12 +1205,12 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-C0T0soKQ.js"></script>
+  <script type="module" crossorigin src="./assets/index-D9hJylV5.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-DtohTllQ.js">
 </head>
 <body>
   <div id="game-container">
-    <canvas id="game-canvas"></canvas>
+    <canvas id="game-canvas" tabindex="-1"></canvas>
     <div id="gun-crosshair" aria-hidden="true"><span class="crosshair-dot"></span></div>
     <div id="speech-layer"></div>
     <div id="wasted-overlay" aria-live="assertive">
@@ -1336,12 +1345,12 @@
     <div id="controls-overlay" class="hidden">
       <div class="controls-title"><span>CONTROLS</span><span>[H] HIDE</span></div>
       <div class="controls-row"><span>Move / Drive</span><span class="controls-key">W A S D / Arrows</span></div>
-      <div class="controls-row"><span>Camera Orbit</span><span class="controls-key">Mouse Drag</span></div>
+      <div class="controls-row"><span>Camera Orbit / Gun Aim</span><span class="controls-key">Mouse Drag / Aim</span></div>
       <div class="controls-row"><span>Enter / Exit (RHD)</span><span class="controls-key">E</span></div>
       <div class="controls-row"><span>Fare Mission (Toto/Taxi)</span><span class="controls-key">M</span></div>
       <div class="controls-row"><span>Sprint / Jump / Drift</span><span class="controls-key">Shift / Space</span></div>
       <div class="controls-row"><span>Weapons (Fists/Pistol/Rifle)</span><span class="controls-key">1 / 2 / 3 / Tab</span></div>
-      <div class="controls-row"><span>Punch / Fire / Shove / Horn</span><span class="controls-key">Click / J / F</span></div>
+      <div class="controls-row"><span>Punch / Fire / Shove / Horn</span><span class="controls-key">Click / J / X / F / G</span></div>
       <div class="controls-row"><span>Radio FM / Headlights</span><span class="controls-key">Q / L</span></div>
       <div class="controls-row"><span>Time / Reload / Upright / Mute</span><span class="controls-key">T / R / U</span></div>
       <div class="controls-row"><span>Story Part 1 / Free Roam</span><span class="controls-key">P / K</span></div>
