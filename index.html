@@ -538,8 +538,17 @@
       border-color: rgba(255, 255, 255, 0.94) transparent transparent transparent;
     }
 
-    /* Classic GTA WASTED Screen Overlay */
-    #wasted-overlay {
+    /* Classic GTA WASTED & BUSTED Cinematic Overlays */
+    #game-canvas {
+      transition: filter 0.45s ease;
+    }
+    #game-canvas.cinematic-wasted {
+      filter: grayscale(92%) contrast(1.2) brightness(0.72);
+    }
+    #game-canvas.cinematic-busted {
+      filter: grayscale(78%) contrast(1.16) brightness(0.8) saturate(0.65);
+    }
+    #wasted-overlay, #busted-overlay {
       display: none;
       position: absolute;
       inset: 0;
@@ -547,30 +556,103 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      background: radial-gradient(circle at center, rgba(127, 29, 29, 0.42) 0%, rgba(15, 0, 0, 0.85) 100%);
       pointer-events: none;
-      animation: wastedFade 0.35s ease-out;
+      overflow: hidden;
     }
-    #wasted-overlay.show { display: flex; }
+    #wasted-overlay {
+      background: radial-gradient(circle at center, rgba(127, 29, 29, 0.25) 0%, rgba(15, 0, 0, 0.88) 100%);
+    }
+    #wasted-overlay.show {
+      display: flex;
+      animation: wastedFlash 0.55s ease-out forwards;
+    }
+    #busted-overlay {
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.28) 0%, rgba(2, 6, 23, 0.86) 100%);
+    }
+    #busted-overlay.show {
+      display: flex;
+      animation: bustedStrobe 0.65s infinite alternate;
+    }
+    .busted-bar-top, .busted-bar-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(90deg, #ef4444 0%, #ef4444 50%, #3b82f6 50%, #3b82f6 100%);
+      background-size: 200% 100%;
+      animation: policeBarSlide 0.55s linear infinite;
+    }
+    .busted-bar-top { top: 0; }
+    .busted-bar-bot { bottom: 0; }
     .wasted-title {
-      font-size: clamp(54px, 12vw, 112px);
+      font-size: clamp(54px, 12vw, 116px);
       font-weight: 900;
-      letter-spacing: 8px;
+      letter-spacing: 10px;
       color: #ef4444;
       text-transform: uppercase;
-      text-shadow: 0 0 28px rgba(239, 68, 68, 0.8), 0 6px 0 #450a0a, 0 10px 26px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 0 32px rgba(239, 68, 68, 0.9), 0 6px 0 #450a0a, 0 12px 28px rgba(0, 0, 0, 0.95);
+      animation: titleSlam 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .wasted-sub {
-      margin-top: 8px;
+    .busted-title {
+      font-size: clamp(54px, 12vw, 116px);
+      font-weight: 900;
+      letter-spacing: 10px;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      text-shadow: 0 0 28px rgba(59, 130, 246, 0.95), -4px 0 18px rgba(239, 68, 68, 0.7), 0 6px 0 #0f172a, 0 12px 28px rgba(0, 0, 0, 0.95);
+      animation: titleSlam 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .wasted-sub, .busted-sub {
+      margin-top: 10px;
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 2px;
-      color: #fecaca;
+      letter-spacing: 2.5px;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      animation: subFadeIn 0.8s ease-out forwards;
     }
-    @keyframes wastedFade {
-      from { opacity: 0; transform: scale(1.08); }
-      to { opacity: 1; transform: scale(1); }
+    .wasted-sub { color: #fecaca; }
+    .busted-sub { color: #bfdbfe; }
+    .cine-progress {
+      margin-top: 14px;
+      width: min(260px, 64vw);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cine-progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      animation: cineFill 3.2s linear forwards;
+    }
+    #wasted-overlay .cine-progress > i { background: #ef4444; }
+    #busted-overlay .cine-progress > i { background: linear-gradient(90deg, #3b82f6, #ef4444); }
+    @keyframes wastedFlash {
+      0% { background-color: rgba(239, 68, 68, 0.55); opacity: 0; }
+      20% { background-color: rgba(239, 68, 68, 0.25); opacity: 1; }
+      100% { background-color: rgba(0, 0, 0, 0); opacity: 1; }
+    }
+    @keyframes bustedStrobe {
+      0% { box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.55); }
+      100% { box-shadow: inset 0 0 90px rgba(59, 130, 246, 0.65); }
+    }
+    @keyframes policeBarSlide {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+    @keyframes titleSlam {
+      0% { opacity: 0; transform: scale(2.1) rotate(-3deg); letter-spacing: 24px; }
+      65% { opacity: 1; transform: scale(0.96) rotate(0deg); letter-spacing: 9px; }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); letter-spacing: 10px; }
+    }
+    @keyframes subFadeIn {
+      0%, 30% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cineFill {
+      from { width: 0%; }
+      to { width: 100%; }
     }
 
     /* Context Lost Overlay */
@@ -1114,7 +1196,7 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DPvelL2g.js"></script>
+  <script type="module" crossorigin src="./assets/index-UxlO64M1.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-CZDguzDQ.js">
 </head>
 <body>
@@ -1125,6 +1207,14 @@
     <div id="wasted-overlay" aria-live="assertive">
       <div class="wasted-title">WASTED</div>
       <div class="wasted-sub">TRIBENI HOSPITAL • -₹200</div>
+      <div class="cine-progress"><i></i></div>
+    </div>
+    <div id="busted-overlay" aria-live="assertive">
+      <div class="busted-bar-top"></div>
+      <div class="busted-title">BUSTED</div>
+      <div class="busted-sub">LALBAZAR POLICE STATION • -₹250</div>
+      <div class="cine-progress"><i></i></div>
+      <div class="busted-bar-bot"></div>
     </div>
 
     <!-- Unified Responsive Top HUD Bar -->
