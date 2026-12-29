@@ -1405,8 +1405,8 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DIwjRH7-.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-C6MTmwW_.js">
+  <script type="module" crossorigin src="./assets/index-CIlQFEFd.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-B0Z1n3i6.js">
 </head>
 <body>
   <div id="game-container">
@@ -1458,6 +1458,7 @@
         <button class="hud-pill-btn" id="mob-set-mute" type="button">🔊 Sound</button>
         <button class="hud-pill-btn" id="mob-set-story" type="button">▶ Story Part 1</button>
         <button class="hud-pill-btn" id="mob-set-part2" type="button">▶ Story Part 2</button>
+        <button class="hud-pill-btn" id="mob-set-saga" type="button">📖 All Stories (1–5)</button>
         <button class="hud-pill-btn" id="mob-set-skip" type="button">⏭ Free Roam</button>
       </div>
       <button id="mob-btn-exit-pill" type="button">↪ EXIT VEHICLE</button>
@@ -1548,6 +1549,7 @@
       <div class="welcome-actions">
         <button class="btn-gold" id="btn-prologue" type="button">[P] Story Part 1</button>
         <button class="btn-gold" id="btn-part2" type="button">[B] Story Part 2</button>
+        <button class="btn-slate" id="btn-story-menu" type="button">[Y] Missions 1–5</button>
         <button class="btn-slate" id="btn-freeroam" type="button">[K] Free Roam</button>
       </div>
     </div>
@@ -1566,7 +1568,7 @@
       <div class="controls-row"><span>Punch / Fire / Shove / Horn</span><span class="controls-key">Click / J / X / F / G</span></div>
       <div class="controls-row"><span>Radio FM / Headlights</span><span class="controls-key">Q / L</span></div>
       <div class="controls-row"><span>Time / Reload / Upright / Mute</span><span class="controls-key">T / R / U</span></div>
-      <div class="controls-row"><span>Story Part 1 / Part 2 / Free Roam</span><span class="controls-key">P / B / K</span></div>
+      <div class="controls-row"><span>Story Parts 1–5 / Free Roam</span><span class="controls-key">P / B / Y / K</span></div>
     </div>
 
     <!-- Mobile Touch Controls (Matches Mockup Phone Landscape Layout) -->
@@ -1626,6 +1628,15 @@
         <button id="gps-clear-btn" type="button">Clear Route</button>
         <button id="gps-done-btn" type="button">Done</button>
       </div>
+    </div>
+
+    <!-- Story Saga Selector Panel (Parts 1–5) -->
+    <div id="story-panel" role="dialog" aria-label="Story Missions" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:85;width:min(350px,90vw);background:rgba(10,18,34,0.94);border:1px solid rgba(250,204,21,0.45);border-radius:14px;padding:14px;color:#f8fafc;backdrop-filter:blur(8px);box-shadow:0 18px 48px rgba(0,0,0,0.6);">
+      <div class="gps-hdr" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="color:#facc15;">📖 STORY MISSIONS (PARTS 1–5)</strong>
+        <button id="story-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="story-list" style="display:flex;flex-direction:column;gap:7px;"></div>
     </div>
 
     <!-- Online Multiplayer Panel (TLS WebSocket MQTT Relay) -->
