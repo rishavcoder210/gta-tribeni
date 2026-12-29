@@ -1405,8 +1405,8 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DXhmQT83.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-CL7ICjjk.js">
+  <script type="module" crossorigin src="./assets/index-BSp6dgIE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-BH6A55cg.js">
 </head>
 <body>
   <div id="game-container">
@@ -1433,6 +1433,7 @@
         <div class="hud-btn-row">
           <button class="hud-pill-btn" id="btn-controls" type="button">[H] Controls</button>
           <button class="hud-pill-btn" id="btn-gps" type="button">🧭 [N] GPS</button>
+          <button class="hud-pill-btn" id="btn-phone" type="button">📱 [V] Phone</button>
           <button class="hud-pill-btn" id="btn-multi" type="button">👥 [O] Online</button>
           <button class="hud-pill-btn" id="btn-manual" type="button">? Manual</button>
           <button class="hud-pill-btn" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
@@ -1443,6 +1444,7 @@
         <div id="mob-top-left-icons">
           <button class="mob-circle-top" id="mob-btn-pause" type="button" aria-label="Pause">⏸</button>
           <button class="mob-circle-top" id="mob-btn-settings" type="button" aria-label="Settings">⚙</button>
+          <button class="mob-circle-top" id="mob-btn-phone" type="button" aria-label="Phone">📱</button>
           <button class="mob-circle-top" id="mob-btn-extras" type="button" aria-label="More Controls">⋯</button>
         </div>
         <div id="player-state-badge">ON FOOT</div>
@@ -1455,6 +1457,7 @@
         <button class="hud-pill-btn" id="mob-set-fs" type="button">⛶ Fullscreen</button>
         <button class="hud-pill-btn" id="mob-set-gfx" type="button">GFX: High</button>
         <button class="hud-pill-btn" id="mob-set-time" type="button">[T] Time</button>
+        <button class="hud-pill-btn" id="mob-set-phone" type="button">📱 Phone</button>
         <button class="hud-pill-btn" id="mob-set-mute" type="button">🔊 Sound</button>
         <button class="hud-pill-btn" id="mob-set-story" type="button">▶ Story Part 1</button>
         <button class="hud-pill-btn" id="mob-set-part2" type="button">▶ Story Part 2</button>
@@ -1702,7 +1705,8 @@
             <li><strong>E:</strong> Enter or exit vehicles (Right-Hand Drive Indian layout).</li>
             <li><strong>P / B / K:</strong> Start Story Part 1, Story Part 2 (The Hooghly Consignment), or jump to Free Roam.</li>
             <li><strong>M:</strong> Start / stop Toto &amp; Taxi fare missions (follow the golden arrow!).</li>
-            <li><strong>Q / L / T:</strong> Cycle Radio Tribeni FM (Baul 91.9, Retro Rock 104.8, Shantiniketan 98.3, Ekushey 107.2, Off), toggle Headlights, cycle Noon / Dusk / Night.</li>
+            <li><strong>V:</strong> Open / close your in-game <strong>BangoPhone</strong> (live weather, °C temp, clock, battery %, GPS, Radio, Story &amp; Online). Charges in any vehicle, Chai Stall, or Pay 'n' Spray.</li>
+            <li><strong>Q / L / T:</strong> Cycle Radio Tribeni FM (including <strong>Midnight Hyperdrive + 4 Phonk stations</strong> in Bugatti &amp; Sports Bike!), toggle Headlights, cycle Noon / Dusk / Night.</li>
             <li><strong>Space:</strong> Jump on foot, or Handbrake Drift inside vehicles.</li>
             <li><strong>1 / 2 / 3 or Tab:</strong> Switch between <strong>Fists</strong>, <strong>Pistol</strong>, and <strong>Assault Rifle</strong>.</li>
             <li><strong>Left-Click / J / X (hold for Rifle):</strong> Punch or fire weapon; <strong>R</strong> reloads on foot (or uprights a tipped Toto).</li>
@@ -1729,6 +1733,81 @@
           <a href="./audio/radio/CREDITS.md" target="_blank" rel="noopener" style="color:#38bdf8;">Full Credits</a>
         </div>
       </div>
+    </div>
+
+    <!-- GTA-style In-Game Smartphone (BangoPhone) -->
+    <style>
+      #gta-phone {
+        position: fixed; right: 20px; bottom: 20px; width: 238px;
+        background: linear-gradient(165deg, #0f172a 0%, #1e293b 55%, #0b1322 100%);
+        border: 3px solid #334155; border-radius: 28px; padding: 10px 12px 14px;
+        box-shadow: 0 22px 48px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.12);
+        color: #f8fafc; font-family: system-ui, -apple-system, sans-serif;
+        z-index: 95; pointer-events: auto;
+        transform: translateY(120%); opacity: 0; transition: transform 0.24s ease, opacity 0.2s ease;
+        user-select: none;
+      }
+      #gta-phone.open { transform: translateY(0); opacity: 1; }
+      #gta-phone .ph-notch { width: 64px; height: 5px; background: #475569; border-radius: 4px; margin: 2px auto 8px; }
+      #gta-phone .ph-status { display: flex; justify-content: space-between; font-size: 10px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+      #gta-phone .ph-bat-track { height: 4px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+      #gta-phone .ph-bat-fill { height: 100%; width: 42%; background: #facc15; transition: width 0.3s linear; }
+      #gta-phone .ph-clock { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; text-align: center; line-height: 1.05; color: #f8fafc; }
+      #gta-phone .ph-phase { font-size: 10px; font-weight: 700; text-align: center; color: #facc15; letter-spacing: 1px; margin-bottom: 10px; }
+      #gta-phone .ph-weather {
+        background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px;
+        padding: 8px 10px; display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+      }
+      #gta-phone .ph-w-icon { font-size: 26px; line-height: 1; }
+      #gta-phone .ph-w-temp { font-size: 18px; font-weight: 800; color: #e0f2fe; line-height: 1.1; }
+      #gta-phone .ph-w-desc { font-size: 10px; color: #bae6fd; }
+      #gta-phone .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+      #gta-phone .ph-app {
+        background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 12px; padding: 8px 4px; color: #f8fafc; font-size: 10px; font-weight: 600;
+        cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      }
+      #gta-phone .ph-app:active { transform: scale(0.95); background: rgba(250,204,21,0.25); }
+      #gta-phone .ph-app span:first-child { font-size: 17px; }
+      #gta-phone .ph-footer { font-size: 10px; color: #cbd5e1; text-align: center; line-height: 1.35; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 7px; }
+      #gta-phone .ph-radio { color: #38bdf8; font-weight: 700; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #gta-phone .ph-close { width: 100%; margin-top: 8px; padding: 6px; border: 0; border-radius: 10px; background: rgba(239,68,68,0.25); color: #fecaca; font-size: 11px; font-weight: 700; cursor: pointer; }
+      @media (max-width: 900px) {
+        #gta-phone { right: 12px; bottom: auto; top: 58px; width: 212px; padding: 8px 10px 11px; }
+        #gta-phone .ph-clock { font-size: 24px; }
+      }
+    </style>
+    <div id="gta-phone" role="dialog" aria-label="In-Game Smartphone">
+      <div class="ph-notch"></div>
+      <div class="ph-status">
+        <span id="phone-status-time">01:15 PM</span>
+        <span>4G HooghlyNet</span>
+        <span id="phone-status-bat">42%</span>
+      </div>
+      <div class="ph-bat-track"><div class="ph-bat-fill" id="phone-bat-fill"></div></div>
+      <div class="ph-clock" id="phone-hero-clock">01:15 PM</div>
+      <div class="ph-phase" id="phone-hero-phase">HOOGHLY DAYTIME</div>
+      <div class="ph-weather">
+        <div class="ph-w-icon" id="phone-weather-icon">☀️</div>
+        <div>
+          <div class="ph-w-temp" id="phone-weather-temp">34°C</div>
+          <div class="ph-w-desc" id="phone-weather-desc">Clear Sky • Humidity 54%</div>
+        </div>
+      </div>
+      <div class="ph-grid">
+        <button class="ph-app" id="phone-app-time" type="button"><span>⏰</span><span>Time</span></button>
+        <button class="ph-app" id="phone-app-gps" type="button"><span>🧭</span><span>GPS</span></button>
+        <button class="ph-app" id="phone-app-radio" type="button"><span>📻</span><span>Radio</span></button>
+        <button class="ph-app" id="phone-app-story" type="button"><span>📖</span><span>Story</span></button>
+        <button class="ph-app" id="phone-app-multi" type="button"><span>👥</span><span>Online</span></button>
+        <button class="ph-app" id="phone-app-charge" type="button"><span>🔋</span><span>Battery</span></button>
+      </div>
+      <div class="ph-footer">
+        <div class="ph-radio" id="phone-radio-now">Radio Baul 91.9 FM</div>
+        <div id="phone-info-line">₹0 • ★0 • On Foot</div>
+        <div id="phone-district-line" style="color:#94a3b8;">Tribeni, Hooghly</div>
+      </div>
+      <button class="ph-close" id="phone-close-btn" type="button">Close Phone [V]</button>
     </div>
 
     <!-- WebGL Context Lost Fallback -->
