@@ -707,15 +707,15 @@
       border-color: rgba(255, 255, 255, 0.94) transparent transparent transparent;
     }
 
-    /* Classic GTA WASTED & BUSTED Cinematic Overlays */
+    /* Classic GTA V WASTED & BUSTED Flashy Cinematic Overlays */
     #game-canvas {
-      transition: filter 0.45s ease;
+      transition: filter 0.85s ease;
     }
     #game-canvas.cinematic-wasted {
-      filter: grayscale(92%) contrast(1.2) brightness(0.72);
+      filter: grayscale(100%) contrast(1.28) brightness(0.46);
     }
     #game-canvas.cinematic-busted {
-      filter: grayscale(78%) contrast(1.16) brightness(0.8) saturate(0.65);
+      filter: grayscale(92%) contrast(1.22) brightness(0.54) saturate(0.55);
     }
     #wasted-overlay, #busted-overlay {
       display: none;
@@ -728,25 +728,61 @@
       pointer-events: none;
       overflow: hidden;
     }
+    #wasted-overlay::before, #busted-overlay::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      height: clamp(118px, 22vw, 196px);
+      transform: translateY(-50%) scaleY(0);
+      background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.82) 18%, rgba(0,0,0,0.88) 50%, rgba(0,0,0,0.82) 82%, transparent 100%);
+      border-top: 2px solid rgba(255,255,255,0.14);
+      border-bottom: 2px solid rgba(255,255,255,0.14);
+      animation: gtaBandIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #wasted-overlay::after, #busted-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      animation: cineFadeBlack 4.2s ease-in forwards;
+    }
+    .cine-letterbox-top, .cine-letterbox-bot {
+      position: absolute;
+      left: 0; right: 0;
+      height: 0;
+      background: #000;
+      z-index: 2;
+      animation: letterboxIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .cine-letterbox-top { top: 0; }
+    .cine-letterbox-bot { bottom: 0; }
     #wasted-overlay {
-      background: radial-gradient(circle at center, rgba(127, 29, 29, 0.25) 0%, rgba(15, 0, 0, 0.88) 100%);
+      background: radial-gradient(circle at center, rgba(127, 29, 29, 0.12) 0%, rgba(0, 0, 0, 0.88) 100%);
     }
     #wasted-overlay.show {
       display: flex;
-      animation: wastedFlash 0.55s ease-out forwards;
+      animation: wastedFlash 0.72s ease-out forwards;
     }
     #busted-overlay {
-      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.28) 0%, rgba(2, 6, 23, 0.86) 100%);
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.18) 0%, rgba(0, 0, 0, 0.90) 100%);
     }
     #busted-overlay.show {
       display: flex;
-      animation: bustedStrobe 0.65s infinite alternate;
+      animation: bustedStrobe 0.62s infinite alternate;
+    }
+    .wasted-title, .busted-title, .wasted-sub, .busted-sub, .cine-progress {
+      position: relative;
+      z-index: 3;
     }
     .busted-bar-top, .busted-bar-bot {
       position: absolute;
       left: 0;
       right: 0;
-      height: 10px;
+      height: 8px;
+      z-index: 4;
       background: linear-gradient(90deg, #ef4444 0%, #ef4444 50%, #3b82f6 50%, #3b82f6 100%);
       background-size: 200% 100%;
       animation: policeBarSlide 0.55s linear infinite;
@@ -756,36 +792,36 @@
     .wasted-title {
       font-size: clamp(54px, 12vw, 116px);
       font-weight: 900;
-      letter-spacing: 10px;
+      letter-spacing: 12px;
       color: #ef4444;
       text-transform: uppercase;
-      text-shadow: 0 0 32px rgba(239, 68, 68, 0.9), 0 6px 0 #450a0a, 0 12px 28px rgba(0, 0, 0, 0.95);
-      animation: titleSlam 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 0 38px rgba(239, 68, 68, 0.95), 0 6px 0 #450a0a, 0 12px 32px rgba(0, 0, 0, 0.98);
+      animation: titleSlam 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .busted-title {
       font-size: clamp(54px, 12vw, 116px);
       font-weight: 900;
-      letter-spacing: 10px;
-      color: #e2e8f0;
+      letter-spacing: 12px;
+      color: #f1f5f9;
       text-transform: uppercase;
-      text-shadow: 0 0 28px rgba(59, 130, 246, 0.95), -4px 0 18px rgba(239, 68, 68, 0.7), 0 6px 0 #0f172a, 0 12px 28px rgba(0, 0, 0, 0.95);
-      animation: titleSlam 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 0 32px rgba(59, 130, 246, 0.95), -4px 0 22px rgba(239, 68, 68, 0.85), 0 6px 0 #0f172a, 0 12px 32px rgba(0, 0, 0, 0.98);
+      animation: titleSlam 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .wasted-sub, .busted-sub {
-      margin-top: 10px;
-      font-size: 15px;
+      margin-top: 8px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.8px;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
-      animation: subFadeIn 0.8s ease-out forwards;
+      animation: subFadeIn 0.85s ease-out forwards;
     }
     .wasted-sub { color: #fecaca; }
     .busted-sub { color: #bfdbfe; }
     .cine-progress {
-      margin-top: 14px;
-      width: min(260px, 64vw);
+      margin-top: 12px;
+      width: min(280px, 64vw);
       height: 4px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -793,18 +829,30 @@
       display: block;
       height: 100%;
       width: 0%;
-      animation: cineFill 3.2s linear forwards;
+      animation: cineFill 4.2s linear forwards;
     }
     #wasted-overlay .cine-progress > i { background: #ef4444; }
     #busted-overlay .cine-progress > i { background: linear-gradient(90deg, #3b82f6, #ef4444); }
+    @keyframes gtaBandIn {
+      from { transform: translateY(-50%) scaleY(0); opacity: 0; }
+      to { transform: translateY(-50%) scaleY(1); opacity: 1; }
+    }
+    @keyframes letterboxIn {
+      from { height: 0; }
+      to { height: 10%; }
+    }
+    @keyframes cineFadeBlack {
+      0%, 76% { opacity: 0; }
+      100% { opacity: 0.96; }
+    }
     @keyframes wastedFlash {
-      0% { background-color: rgba(239, 68, 68, 0.55); opacity: 0; }
-      20% { background-color: rgba(239, 68, 68, 0.25); opacity: 1; }
-      100% { background-color: rgba(0, 0, 0, 0); opacity: 1; }
+      0% { background-color: rgba(255, 255, 255, 0.85); opacity: 0.95; }
+      18% { background-color: rgba(239, 68, 68, 0.48); opacity: 1; }
+      100% { background-color: rgba(0, 0, 0, 0.22); opacity: 1; }
     }
     @keyframes bustedStrobe {
-      0% { box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.55); }
-      100% { box-shadow: inset 0 0 90px rgba(59, 130, 246, 0.65); }
+      0% { box-shadow: inset 0 0 110px rgba(239, 68, 68, 0.62); }
+      100% { box-shadow: inset 0 0 110px rgba(59, 130, 246, 0.72); }
     }
     @keyframes policeBarSlide {
       0% { background-position: 0% 0%; }
@@ -1405,8 +1453,8 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-C_PF8mbM.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-DKNCpVT9.js">
+  <script type="module" crossorigin src="./assets/index-BByKv8UC.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-BiIzEsV4.js">
 </head>
 <body>
   <div id="game-container">
@@ -1414,16 +1462,20 @@
     <div id="gun-crosshair" aria-hidden="true"><span class="crosshair-dot"></span></div>
     <div id="speech-layer"></div>
     <div id="wasted-overlay" aria-live="assertive">
+      <div class="cine-letterbox-top"></div>
       <div class="wasted-title">WASTED</div>
       <div class="wasted-sub">TRIBENI HOSPITAL • -₹200</div>
       <div class="cine-progress"><i></i></div>
+      <div class="cine-letterbox-bot"></div>
     </div>
     <div id="busted-overlay" aria-live="assertive">
+      <div class="cine-letterbox-top"></div>
       <div class="busted-bar-top"></div>
       <div class="busted-title">BUSTED</div>
       <div class="busted-sub">MOGRA POLICE STATION • -₹250</div>
       <div class="cine-progress"><i></i></div>
       <div class="busted-bar-bot"></div>
+      <div class="cine-letterbox-bot"></div>
     </div>
 
     <!-- Unified Responsive Top HUD Bar -->
@@ -1435,6 +1487,7 @@
           <button class="hud-pill-btn" id="btn-gps" type="button">🧭 [N] GPS</button>
           <button class="hud-pill-btn" id="btn-phone" type="button">📱 [V] Phone</button>
           <button class="hud-pill-btn" id="btn-multi" type="button">👥 [O] Online</button>
+          <button class="hud-pill-btn" id="btn-skins" type="button">🎭 Skins</button>
           <button class="hud-pill-btn" id="btn-manual" type="button">? Manual</button>
           <button class="hud-pill-btn" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
           <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: High</button>
@@ -1458,6 +1511,7 @@
         <button class="hud-pill-btn" id="mob-set-gfx" type="button">GFX: High</button>
         <button class="hud-pill-btn" id="mob-set-time" type="button">[T] Time</button>
         <button class="hud-pill-btn" id="mob-set-phone" type="button">📱 Phone</button>
+        <button class="hud-pill-btn" id="mob-set-skins" type="button">🎭 Skins</button>
         <button class="hud-pill-btn" id="mob-set-mute" type="button">🔊 Sound</button>
         <button class="hud-pill-btn" id="mob-set-story" type="button">▶ Story Part 1</button>
         <button class="hud-pill-btn" id="mob-set-part2" type="button">▶ Story Part 2</button>
@@ -1801,6 +1855,7 @@
         <button class="ph-app" id="phone-app-story" type="button"><span>📖</span><span>Story</span></button>
         <button class="ph-app" id="phone-app-multi" type="button"><span>👥</span><span>Online</span></button>
         <button class="ph-app" id="phone-app-charge" type="button"><span>🔋</span><span>Battery</span></button>
+        <button class="ph-app" id="phone-app-skins" type="button" style="grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 6px; padding: 6px;"><span>🎭</span><span>Character Wardrobe</span></button>
       </div>
       <div class="ph-footer">
         <div class="ph-radio" id="phone-radio-now">Radio Baul 91.9 FM</div>
@@ -1808,6 +1863,165 @@
         <div id="phone-district-line" style="color:#94a3b8;">Tribeni, Hooghly</div>
       </div>
       <button class="ph-close" id="phone-close-btn" type="button">Close Phone [V]</button>
+    </div>
+
+    <!-- Character Wardrobe / Skins Modal -->
+    <style>
+      #skins-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.72);
+        backdrop-filter: blur(6px);
+        z-index: 125;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      #skins-modal.open { display: flex; }
+      .skins-card {
+        width: min(440px, 94vw);
+        max-height: 88vh;
+        overflow-y: auto;
+        background: rgba(10, 18, 34, 0.96);
+        border: 1px solid rgba(34, 211, 238, 0.55);
+        border-radius: 16px;
+        padding: 16px;
+        color: #f8fafc;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      }
+      .skins-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .skins-hdr strong { color: #67e8f9; font-size: 15px; letter-spacing: 0.7px; }
+      .skins-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .skin-opt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 12px;
+        background: rgba(30, 41, 59, 0.78);
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        color: #f8fafc;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      }
+      .skin-opt:hover { background: rgba(51, 65, 85, 0.92); transform: translateY(-1px); }
+      .skin-opt.active {
+        border-color: var(--skin-accent, #22d3ee);
+        background: rgba(15, 38, 56, 0.94);
+        box-shadow: 0 0 14px color-mix(in srgb, var(--skin-accent, #22d3ee) 45%, transparent);
+      }
+      .skin-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.28), var(--skin-accent, #3b82f6));
+        border: 2px solid rgba(255,255,255,0.35);
+      }
+      .skin-meta { min-width: 0; flex: 1; }
+      .skin-name { font-size: 13px; font-weight: 800; line-height: 1.2; }
+      .skin-role { font-size: 10px; color: #94a3b8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .skin-badge {
+        display: none;
+        margin-top: 2px;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.6px;
+        color: #67e8f9;
+      }
+      .skin-opt.active .skin-badge { display: inline-block; }
+      .skins-custom-box {
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px dashed rgba(148, 163, 184, 0.42);
+        border-radius: 12px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .skins-custom-note { font-size: 10.5px; color: #cbd5e1; line-height: 1.45; }
+      .skins-import-row { display: flex; gap: 8px; align-items: center; }
+      .skins-import-btn {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(34, 211, 238, 0.55);
+        background: rgba(14, 116, 144, 0.58);
+        color: #e0f2fe;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .skins-import-btn:hover { background: rgba(14, 116, 144, 0.85); }
+    </style>
+    <div id="skins-modal" role="dialog" aria-modal="true" aria-label="Character Wardrobe">
+      <div class="skins-card">
+        <div class="skins-hdr">
+          <strong>🎭 CHARACTER WARDROBE</strong>
+          <button id="skins-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:17px;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+        <div class="skins-grid" id="skins-grid">
+          <button class="skin-opt" type="button" data-char-id="rishav" style="--skin-accent:#3b82f6;">
+            <span class="skin-avatar">🧢</span>
+            <span class="skin-meta">
+              <div class="skin-name">Rishav</div>
+              <div class="skin-role">Tribeni Hero</div>
+              <div class="skin-badge">● EQUIPPED</div>
+            </span>
+          </button>
+          <button class="skin-opt" type="button" data-char-id="aanya" style="--skin-accent:#14b8a6;">
+            <span class="skin-avatar">🎀</span>
+            <span class="skin-meta">
+              <div class="skin-name">Aanya</div>
+              <div class="skin-role">Anime Street Girl</div>
+              <div class="skin-badge">● EQUIPPED</div>
+            </span>
+          </button>
+          <button class="skin-opt" type="button" data-char-id="arjun" style="--skin-accent:#f97316;">
+            <span class="skin-avatar">🥋</span>
+            <span class="skin-meta">
+              <div class="skin-name">Arjun</div>
+              <div class="skin-role">Martial Monk</div>
+              <div class="skin-badge">● EQUIPPED</div>
+            </span>
+          </button>
+          <button class="skin-opt" type="button" data-char-id="kabir" style="--skin-accent:#22d3ee;">
+            <span class="skin-avatar">🕶️</span>
+            <span class="skin-meta">
+              <div class="skin-name">Kabir</div>
+              <div class="skin-role">Neon Cyber Runner</div>
+              <div class="skin-badge">● EQUIPPED</div>
+            </span>
+          </button>
+        </div>
+        <div class="skins-custom-box">
+          <div class="skins-custom-note">
+            Original Blender rigs share all 11 player animations. Most models in the linked Sketchfab collection are view-only or login-gated, so you can also load any downloaded local <strong>.glb / .gltf</strong> character right here:
+          </div>
+          <div class="skins-import-row">
+            <input type="file" id="skins-file-input" accept=".glb,.gltf" hidden>
+            <button class="skins-import-btn" id="skins-import-btn" type="button">📂 Import Custom .GLB</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- WebGL Context Lost Fallback -->
