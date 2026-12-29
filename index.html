@@ -1453,7 +1453,7 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-BByKv8UC.js"></script>
+  <script type="module" crossorigin src="./assets/index-N4AXJU73.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-BiIzEsV4.js">
 </head>
 <body>
@@ -1498,6 +1498,7 @@
           <button class="mob-circle-top" id="mob-btn-pause" type="button" aria-label="Pause">⏸</button>
           <button class="mob-circle-top" id="mob-btn-settings" type="button" aria-label="Settings">⚙</button>
           <button class="mob-circle-top" id="mob-btn-phone" type="button" aria-label="Phone">📱</button>
+          <button class="mob-circle-top" id="mob-btn-skins" type="button" aria-label="Characters">🎭</button>
           <button class="mob-circle-top" id="mob-btn-extras" type="button" aria-label="More Controls">⋯</button>
         </div>
         <div id="player-state-badge">ON FOOT</div>
@@ -1704,7 +1705,7 @@
       </div>
       <div id="mp-status">Offline — Play solo or create/join a room (up to 8 players)</div>
       <div class="mp-row">
-        <input class="mp-input" id="mp-name-input" type="text" maxlength="14" placeholder="Your name (e.g. Rishav)" value="Player" />
+        <input class="mp-input" id="mp-name-input" type="text" maxlength="14" placeholder="Your name" value="Player" />
       </div>
       <div class="mp-row">
         <button class="mp-btn primary" id="mp-host-btn" type="button" style="flex:1;">Create Room</button>
@@ -1737,6 +1738,7 @@
       <p class="game-sublogo">ত্রিবেনী • GANGA-SARASWATI CONFLUENCE</p>
       <div class="start-actions">
         <button class="start-btn" id="start-btn" type="button">PLAY GAME</button>
+        <button class="manual-start-btn" id="start-skins-btn" type="button">🎭 CHARACTERS</button>
         <button class="manual-start-btn" id="start-manual-btn" type="button">? HOW TO PLAY</button>
       </div>
     </div>
@@ -1785,6 +1787,12 @@
           <em>Shaono Raate</em> — Niva Rahman (CC BY-NC-SA 2.5) ·
           <em>21 February</em> — Khalid Sangeet (CC BY-NC-ND 3.0).
           <a href="./audio/radio/CREDITS.md" target="_blank" rel="noopener" style="color:#38bdf8;">Full Credits</a>
+        </div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);font-size:11px;line-height:1.45;color:#cbd5e1;">
+          <strong style="color:#facc15;">3D Character Credits (Unmodified · CC BY 4.0):</strong>
+          <em>Indian 3d boy</em> — <a href="https://sketchfab.com/rohitkashyap88593" target="_blank" rel="noopener" style="color:#38bdf8;">rohitkashyap88593</a> (CC BY 4.0) ·
+          <em>character boy #4 (FBX)</em> — <a href="https://sketchfab.com/asset_for_games" target="_blank" rel="noopener" style="color:#38bdf8;">BELAZ</a> (CC BY 4.0).
+          <a href="./models/player/CREDITS.md" target="_blank" rel="noopener" style="color:#38bdf8;">Full Model Credits</a>
         </div>
       </div>
     </div>
@@ -1901,7 +1909,7 @@
       .skins-hdr strong { color: #67e8f9; font-size: 15px; letter-spacing: 0.7px; }
       .skins-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
         gap: 10px;
         margin-bottom: 12px;
       }
@@ -1979,42 +1987,38 @@
           <button id="skins-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:17px;font-weight:900;cursor:pointer;">✕</button>
         </div>
         <div class="skins-grid" id="skins-grid">
+          <button class="skin-opt" type="button" data-char-id="indian_boy" style="--skin-accent:#f59e0b;">
+            <span class="skin-avatar">🙏</span>
+            <span class="skin-meta">
+              <div class="skin-name">Indian Village Boy</div>
+              <div class="skin-role">rohitkashyap88593 (CC BY)</div>
+              <div class="skin-badge">● EQUIPPED</div>
+            </span>
+          </button>
+          <button class="skin-opt" type="button" data-char-id="boy" style="--skin-accent:#38bdf8;">
+            <span class="skin-avatar">🦅</span>
+            <span class="skin-meta">
+              <div class="skin-name">Anime Boy</div>
+              <div class="skin-role">BELAZ (CC BY 4.0)</div>
+              <div class="skin-badge">● EQUIPPED</div>
+            </span>
+          </button>
           <button class="skin-opt" type="button" data-char-id="rishav" style="--skin-accent:#3b82f6;">
             <span class="skin-avatar">🧢</span>
             <span class="skin-meta">
-              <div class="skin-name">Rishav</div>
-              <div class="skin-role">Tribeni Hero</div>
-              <div class="skin-badge">● EQUIPPED</div>
-            </span>
-          </button>
-          <button class="skin-opt" type="button" data-char-id="aanya" style="--skin-accent:#14b8a6;">
-            <span class="skin-avatar">🎀</span>
-            <span class="skin-meta">
-              <div class="skin-name">Aanya</div>
-              <div class="skin-role">Anime Street Girl</div>
-              <div class="skin-badge">● EQUIPPED</div>
-            </span>
-          </button>
-          <button class="skin-opt" type="button" data-char-id="arjun" style="--skin-accent:#f97316;">
-            <span class="skin-avatar">🥋</span>
-            <span class="skin-meta">
-              <div class="skin-name">Arjun</div>
-              <div class="skin-role">Martial Monk</div>
-              <div class="skin-badge">● EQUIPPED</div>
-            </span>
-          </button>
-          <button class="skin-opt" type="button" data-char-id="kabir" style="--skin-accent:#22d3ee;">
-            <span class="skin-avatar">🕶️</span>
-            <span class="skin-meta">
-              <div class="skin-name">Kabir</div>
-              <div class="skin-role">Neon Cyber Runner</div>
+              <div class="skin-name">Tribeni Hero</div>
+              <div class="skin-role">Original Rig</div>
               <div class="skin-badge">● EQUIPPED</div>
             </span>
           </button>
         </div>
         <div class="skins-custom-box">
           <div class="skins-custom-note">
-            Original Blender rigs share all 11 player animations. Most models in the linked Sketchfab collection are view-only or login-gated, so you can also load any downloaded local <strong>.glb / .gltf</strong> character right here:
+            Original <strong>.glb</strong> files loaded with <strong>0% data loss</strong>.
+            Credits: <em>Indian 3d boy</em> by <a href="https://sketchfab.com/3d-models/indian-3d-boy-dfc451b66a8045a98dcc8297ef3282b1" target="_blank" rel="noopener" style="color:#67e8f9;">rohitkashyap88593</a> (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#67e8f9;">CC BY 4.0</a>) ·
+            <em>character boy #4</em> by <a href="https://sketchfab.com/3d-models/character-boy-4-fbx-f7a6c08bf9b449f685fc9ae97b3b4c42" target="_blank" rel="noopener" style="color:#67e8f9;">BELAZ</a> (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#67e8f9;">CC BY 4.0</a>).
+            <a href="./models/player/CREDITS.md" target="_blank" rel="noopener" style="color:#67e8f9;">CREDITS.md</a>
+            — Load any personal <strong>.glb / .gltf</strong> (such as Yuji locally) below:
           </div>
           <div class="skins-import-row">
             <input type="file" id="skins-file-input" accept=".glb,.gltf" hidden>
