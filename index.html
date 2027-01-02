@@ -37,6 +37,74 @@
       outline: none;
     }
 
+    /* Interactive Full World Map Overlay */
+    #world-map-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 92;
+      background: rgba(5, 10, 20, 0.78);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    #world-map-modal.open { display: flex; }
+    .wmap-card {
+      width: min(980px, 96vw);
+      height: min(680px, 90vh);
+      background: rgba(10, 18, 34, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .wmap-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      gap: 8px;
+    }
+    .wmap-hdr strong { color: #38bdf8; font-size: 14px; letter-spacing: 0.8px; }
+    .wmap-hdr span { color: #94a3b8; font-size: 11px; font-weight: 600; }
+    .wmap-body { position: relative; flex: 1; min-height: 200px; overflow: hidden; }
+    #world-map-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #world-map-canvas:active { cursor: grabbing; }
+    .wmap-zoom-col {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wmap-tool-btn {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #f8fafc;
+      border-radius: 8px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wmap-tool-btn:hover { background: rgba(30, 41, 59, 0.96); }
+    .wmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
     /* Unified Responsive Top Bar — zero overlap at 637x549, desktop, and phones */
     #hud-top-bar {
       position: absolute;
@@ -77,6 +145,24 @@
       transition: background 0.15s;
     }
     .hud-pill-btn:hover { background: rgba(30, 41, 59, 0.95); }
+    .hud-pill-btn.active {
+      background: rgba(8, 145, 178, 0.88);
+      border-color: rgba(103, 232, 249, 0.9);
+      color: #ecfeff;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+    }
+    .hud-pill-btn.active-golden {
+      background: rgba(180, 83, 9, 0.90);
+      border-color: rgba(253, 186, 116, 0.95);
+      color: #fff7ed;
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.42);
+    }
+    .hud-pill-btn.active-night {
+      background: rgba(30, 41, 88, 0.92);
+      border-color: rgba(147, 197, 253, 0.85);
+      color: #e0f2fe;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+    }
     #player-state-badge {
       display: inline-block;
       align-self: flex-start;
@@ -896,7 +982,8 @@
       touch-action: none;
     }
     #mobile-controls button,
-    #mob-joystick,
+    #mob-dpad,
+    #mob-dpad button,
     #mob-look-area,
     #mob-pedals button {
       touch-action: none;
@@ -912,27 +999,45 @@
       pointer-events: auto;
       z-index: 1;
     }
-    #mob-joystick {
+    #mob-dpad {
       position: absolute;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       left: calc(16px + env(safe-area-inset-left, 0px));
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.52);
-      border: 2px solid rgba(255,255,255,0.35);
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(3, 46px);
+      gap: 4px;
       pointer-events: auto;
       z-index: 3;
+    }
+    .mob-arrow {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      background: rgba(15, 23, 38, 0.64);
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
     }
-    #mob-joystick-knob {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(250, 204, 21, 0.88);
+    .mob-arrow.active {
+      background: rgba(250, 204, 21, 0.90);
+      color: #0f172a;
+      border-color: #fef08a;
+      transform: scale(0.94);
     }
+    #mob-btn-up    { grid-column: 2; grid-row: 1; }
+    #mob-btn-left  { grid-column: 1; grid-row: 2; }
+    #mob-btn-right { grid-column: 3; grid-row: 2; }
+    #mob-btn-down  { grid-column: 2; grid-row: 3; }
     .mob-btn-grid {
       position: absolute;
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -1095,11 +1200,6 @@
       text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.9); pointer-events: none;
       transition: opacity 0.4s;
     }
-    .joy-arrow { display: none; position: absolute; color: rgba(255,255,255,0.65); font-size: 9px; pointer-events: none; }
-    .joy-up { top: 6px; left: 50%; transform: translateX(-50%); }
-    .joy-dn { bottom: 6px; left: 50%; transform: translateX(-50%); }
-    .joy-lt { left: 7px; top: 50%; transform: translateY(-50%); }
-    .joy-rt { right: 7px; top: 50%; transform: translateY(-50%); }
     .wave-bars { display: none; gap: 2px; align-items: center; height: 12px; }
     .wave-bars i { display: block; width: 2px; border-radius: 2px; background: #a855f7; animation: waveBar 0.7s ease-in-out infinite alternate; }
     .wave-bars i:nth-child(2) { background: #38bdf8; animation-delay: 0.15s; height: 10px; }
@@ -1117,7 +1217,6 @@
     body.is-mobile #mob-coin { display: inline-flex; }
     body.is-mobile #mob-swipe-hint { display: block; }
     body.is-mobile #mob-swipe-hint.hidden { opacity: 0; }
-    body.is-mobile .joy-arrow { display: block; }
     body.is-mobile .wave-bars { display: inline-flex; }
     body.is-mobile #speedo-arc-svg { display: block; }
 
@@ -1252,23 +1351,28 @@
     body.is-mobile .speedo-vehicle-name { font-size: 8px; }
     body.is-mobile .speedo-bar { width: 100%; height: 6px; margin-top: 3px; }
 
-    /* Bottom-Left Translucent D-Pad Ring + Glossy Golden Knob */
-    body.is-mobile #mob-joystick {
-      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      left: calc(20px + env(safe-area-inset-left, 0px));
-      width: 112px;
-      height: 112px;
-      background: radial-gradient(circle, rgba(15,23,38,0.28) 0%, rgba(15,23,38,0.52) 100%);
-      border: 2px solid rgba(255,255,255,0.42);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45), inset 0 0 18px rgba(255,255,255,0.08);
+    /* Bottom-Left Directional Arrow Pad (4-way cross on foot, big L/R steering arrows when driving) */
+    body.is-mobile #mob-dpad {
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: calc(16px + env(safe-area-inset-left, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(3, 46px);
+      gap: 4px;
     }
-    body.is-mobile #mob-joystick-knob {
-      width: 46px;
-      height: 46px;
-      background: radial-gradient(circle at 35% 30%, #fef08a 0%, #facc15 50%, #d97706 100%);
-      border: 2px solid rgba(255,255,255,0.75);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    body.is-mobile.is-driving #mob-dpad {
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: calc(18px + env(safe-area-inset-left, 0px));
+      grid-template-columns: 64px 64px;
+      grid-template-rows: 60px;
+      gap: 10px;
     }
+    body.is-mobile.is-driving #mob-btn-up,
+    body.is-mobile.is-driving #mob-btn-down {
+      display: none;
+    }
+    body.is-mobile.is-driving #mob-btn-left  { grid-column: 1; grid-row: 1; font-size: 22px; }
+    body.is-mobile.is-driving #mob-btn-right { grid-column: 2; grid-row: 1; font-size: 22px; }
 
     /* Bottom-Center Radio Pill & Mission CTA Card */
     body.is-mobile #radio-banner {
@@ -1423,7 +1527,7 @@
     body.is-mobile #mob-btn-jump    { right: calc(96px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; background: rgba(14, 116, 144, 0.86); border-color: #67e8f9; }
     body.is-mobile #mob-btn-gun     { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; background: rgba(120, 53, 15, 0.88); border-color: #facc15; }
     body.is-mobile #mob-btn-reload  { display: none; right: calc(98px + env(safe-area-inset-right, 0px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; background: rgba(30, 58, 138, 0.88); border-color: #93c5fd; }
-    body.is-mobile #mob-btn-sprint  { display: none; left: calc(20px + env(safe-area-inset-left, 0px)); bottom: calc(136px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 34px; border-radius: 999px; background: rgba(15, 23, 38, 0.82); border-color: rgba(255,255,255,0.34); }
+    body.is-mobile #mob-btn-sprint  { display: none; left: calc(63px + env(safe-area-inset-left, 0px)); bottom: calc(166px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 32px; border-radius: 999px; background: rgba(15, 23, 38, 0.82); border-color: rgba(255,255,255,0.34); }
     /* Secondary buttons live neatly inside #mob-extras-drawer */
     body.is-mobile #mob-btn-time,
     body.is-mobile #mob-btn-enter   { display: none; }
@@ -1435,9 +1539,10 @@
       body.is-mobile #minimap-canvas { width: 96px; height: 96px; }
       body.is-mobile #mob-btn-exit-pill { top: calc(140px + env(safe-area-inset-top, 0px)); }
       body.is-mobile #mob-btn-reset { top: calc(174px + env(safe-area-inset-top, 0px)); }
-      body.is-mobile #mob-joystick { width: 96px; height: 96px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-      body.is-mobile #mob-joystick-knob { width: 40px; height: 40px; }
-      body.is-mobile #mob-btn-sprint  { left: 20px; bottom: 114px; width: 48px; height: 30px; }
+      body.is-mobile #mob-dpad { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px); gap: 3px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+      body.is-mobile.is-driving #mob-dpad { grid-template-columns: 56px 56px; grid-template-rows: 54px; gap: 8px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+      body.is-mobile .mob-arrow { font-size: 16px; border-radius: 10px; }
+      body.is-mobile #mob-btn-sprint  { left: calc(55px + env(safe-area-inset-left, 0px)); bottom: calc(142px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 28px; }
       body.is-mobile #mob-btn-brake   { width: 54px; height: 64px; }
       body.is-mobile #mob-btn-gas     { width: 62px; height: 80px; }
       body.is-mobile #mob-btn-drift   { right: calc(84px + env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
@@ -1453,8 +1558,8 @@
       .hud-star { font-size: 16px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DACHOE38.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-BthTi12x.js">
+  <script type="module" crossorigin src="./assets/index-DKmTLGZ_.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-CYyWiSXA.js">
 </head>
 <body>
   <div id="game-container">
@@ -1485,13 +1590,15 @@
         <div class="hud-btn-row">
           <button class="hud-pill-btn" id="btn-controls" type="button">[H] Controls</button>
           <button class="hud-pill-btn" id="btn-gps" type="button">🧭 [N] GPS</button>
+          <button class="hud-pill-btn" id="btn-map" type="button">🗺 Map</button>
           <button class="hud-pill-btn" id="btn-phone" type="button">📱 [V] Phone</button>
           <button class="hud-pill-btn" id="btn-multi" type="button">👥 [O] Online</button>
           <button class="hud-pill-btn" id="btn-skins" type="button">🎭 Skins</button>
           <button class="hud-pill-btn" id="btn-manual" type="button">? Manual</button>
           <button class="hud-pill-btn" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
-          <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: High</button>
+          <button class="hud-pill-btn" id="btn-gfx" type="button">GFX: Auto</button>
           <button class="hud-pill-btn" id="btn-time" type="button">[T] Time</button>
+          <button class="hud-pill-btn active-golden" id="btn-light-mode" type="button">🌅 [I] Weather: Golden</button>
           <button class="hud-pill-btn" id="btn-mute" type="button">🔊 Sound</button>
         </div>
         <div id="mob-top-left-icons">
@@ -1507,10 +1614,12 @@
       <!-- Mobile Settings Drawer (holds Manual/Controls/Fullscreen/GFX/Time/Mute/Story/Free Roam) -->
       <div id="mob-settings-drawer">
         <button class="hud-pill-btn" id="mob-set-manual" type="button">? How to Play</button>
+        <button class="hud-pill-btn" id="mob-set-map" type="button">🗺 World Map</button>
         <button class="hud-pill-btn" id="mob-set-controls" type="button">📋 Controls</button>
         <button class="hud-pill-btn" id="mob-set-fs" type="button">⛶ Fullscreen</button>
-        <button class="hud-pill-btn" id="mob-set-gfx" type="button">GFX: High</button>
+        <button class="hud-pill-btn" id="mob-set-gfx" type="button">GFX: Auto</button>
         <button class="hud-pill-btn" id="mob-set-time" type="button">[T] Time</button>
+        <button class="hud-pill-btn active-golden" id="mob-set-light-mode" type="button">🌅 [I] Weather: Golden</button>
         <button class="hud-pill-btn" id="mob-set-phone" type="button">📱 Phone</button>
         <button class="hud-pill-btn" id="mob-set-skins" type="button">🎭 Skins</button>
         <button class="hud-pill-btn" id="mob-set-mute" type="button">🔊 Sound</button>
@@ -1625,6 +1734,7 @@
       <div class="controls-row"><span>Weapons (Fists/Pistol/Rifle)</span><span class="controls-key">1 / 2 / 3 / Tab</span></div>
       <div class="controls-row"><span>Punch / Fire / Shove / Horn</span><span class="controls-key">Click / J / X / F / G</span></div>
       <div class="controls-row"><span>Radio FM / Headlights</span><span class="controls-key">Q / L</span></div>
+      <div class="controls-row"><span>Switch Light (Golden / Old)</span><span class="controls-key">I</span></div>
       <div class="controls-row"><span>Time / Reload / Upright / Mute</span><span class="controls-key">T / R / U</span></div>
       <div class="controls-row"><span>Story Parts 1–5 / Free Roam</span><span class="controls-key">P / B / Y / K</span></div>
     </div>
@@ -1633,12 +1743,11 @@
     <div id="mobile-controls">
       <div id="mob-look-area"></div>
       <div id="mob-swipe-hint">SWIPE TO ORBIT<br>CAMERA ↻</div>
-      <div id="mob-joystick">
-        <span class="joy-arrow joy-up">▲</span>
-        <span class="joy-arrow joy-dn">▼</span>
-        <span class="joy-arrow joy-lt">◀</span>
-        <span class="joy-arrow joy-rt">▶</span>
-        <div id="mob-joystick-knob"></div>
+      <div id="mob-dpad" role="group" aria-label="Directional arrows">
+        <button class="mob-arrow" id="mob-btn-up" data-dir="up" type="button" aria-label="Forward">▲</button>
+        <button class="mob-arrow" id="mob-btn-left" data-dir="left" type="button" aria-label="Left">◀</button>
+        <button class="mob-arrow" id="mob-btn-right" data-dir="right" type="button" aria-label="Right">▶</button>
+        <button class="mob-arrow" id="mob-btn-down" data-dir="down" type="button" aria-label="Backward">▼</button>
       </div>
       <div id="mob-pedals">
         <div class="mob-tilt-row" id="mob-tilt-bar-wrap">
@@ -1679,12 +1788,49 @@
     <div id="gps-panel" role="dialog" aria-label="GPS Navigation">
       <div class="gps-hdr">
         <strong>🧭 TRIBENI GPS</strong>
-        <button id="gps-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="gps-open-map-btn" type="button" style="background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.55);color:#e0f2fe;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">🗺 Full Map</button>
+          <button id="gps-close-btn" type="button" style="background:none;border:none;color:#cbd5e1;font-size:16px;font-weight:900;cursor:pointer;">✕</button>
+        </div>
       </div>
       <div class="gps-list" id="gps-list"></div>
       <div class="gps-actions">
         <button id="gps-clear-btn" type="button">Clear Route</button>
         <button id="gps-done-btn" type="button">Done</button>
+      </div>
+    </div>
+
+    <!-- Interactive Full World Map Overlay -->
+    <div id="world-map-modal" role="dialog" aria-label="Tribeni World Map">
+      <div class="wmap-card">
+        <div class="wmap-hdr">
+          <div>
+            <strong>🗺 TRIBENI, HOOGHLY — WORLD MAP</strong>
+            <span> • Drag to pan • Scroll to zoom • Click anywhere to set GPS pin</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="wmap-tool-btn" id="wmap-clear-btn" type="button">Clear Route</button>
+            <button class="wmap-tool-btn" id="wmap-close-btn" type="button" aria-label="Close Map">✕</button>
+          </div>
+        </div>
+        <div class="wmap-body">
+          <canvas id="world-map-canvas"></canvas>
+          <div class="wmap-zoom-col">
+            <button class="wmap-tool-btn" id="wmap-zoom-in" type="button" title="Zoom In">+</button>
+            <button class="wmap-tool-btn" id="wmap-zoom-out" type="button" title="Zoom Out">−</button>
+            <button class="wmap-tool-btn" id="wmap-center-btn" type="button" title="Center on Player">⌖</button>
+          </div>
+        </div>
+        <div class="wmap-legend">
+          <span style="color:#fef08a;">▲ You</span>
+          <span style="color:#38bdf8;">━ GPS Route</span>
+          <span style="color:#fb923c;">╌ Railway</span>
+          <span style="color:#fde68a;">━ Setu Bridge</span>
+          <span style="color:#3b82f6;">● Bus 39</span>
+          <span style="color:#fde047;">● Taxi / Car</span>
+          <span style="color:#67e8f9;">● Toto</span>
+          <span style="color:#7dd3fc;">■ Boat</span>
+        </div>
       </div>
     </div>
 
@@ -1771,8 +1917,8 @@
         </div>
         <div class="manual-panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" style="display:none;">
           <ul>
-            <li><strong>Driving (Minimal Layout):</strong> Left <strong>Joystick</strong> steers (or switch to <strong>Tilt</strong> inside <strong>⋯</strong>). Right side has <strong>BRAKE / REV</strong> (left), <strong>ACCEL</strong> (right), and <strong>DRIFT</strong> above Brake.</li>
-            <li><strong>On Foot:</strong> Left <strong>Joystick + RUN</strong> toggle. Right side has <strong>HIT / FIRE</strong>, <strong>JUMP</strong>, <strong>GUN</strong> (Fists / Pistol / Rifle), and <strong>RELOAD</strong> (shown only when holding a gun).</li>
+            <li><strong>Driving (Minimal Layout):</strong> Left <strong>◀ / ▶ Arrows</strong> steer (or switch to <strong>Tilt</strong> inside <strong>⋯</strong>). Right side has <strong>BRAKE / REV</strong> (left), <strong>ACCEL</strong> (right), and <strong>DRIFT</strong> above Brake.</li>
+            <li><strong>On Foot:</strong> Left <strong>Arrow Keys + RUN</strong> toggle (slide thumb across corners for diagonals). Right side has <strong>HIT / FIRE</strong>, <strong>JUMP</strong>, <strong>GUN</strong> (Fists / Pistol / Rifle), and <strong>RELOAD</strong> (shown only when holding a gun).</li>
             <li><strong>ENTER / EXIT:</strong> Appears below the minimap when near a vehicle or while driving. <strong>R / UPRIGHT</strong> appears only if a Toto tips over.</li>
             <li><strong>Swipe Right Side:</strong> Orbit camera &amp; aim your gun smoothly.</li>
             <li><strong>⋯ Quick Bar (top-left):</strong> Clean pull-out menu for <strong>Horn</strong>, <strong>Lights</strong>, <strong>Radio FM</strong>, <strong>Tilt Steer</strong>, <strong>Fare Mission</strong>, <strong>Shove</strong>, and <strong>360° Camera</strong>.</li>
